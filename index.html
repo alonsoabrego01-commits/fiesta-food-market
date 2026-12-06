@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiesta Food Market</title>
+<meta name="description" content="Fiesta Food Market — a freshly upgraded deli and market at 80-65 Lefferts Blvd, Kew Gardens, Queens. Sandwiches, salads, coffee, cookies, plants and groceries. (718) 849-9665.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, fresh, neighborly — a newly upgraded market, not a loud bodega
+   IDEA: a full paper grocery bag and a chalk menu board
+   PICTURE: illustrated bag overflowing with greens, bread, a plant, coffee and a cookie
+   COLOUR and TYPE: deep leaf green, clean white, citrus orange; Fraunces + Manrope, Caveat for chalk
+   LAYOUT: split hero, "what's new" row, chalkboard menu, groceries list, visit card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#13201a,#ecf3ee);--mute:light-dark(#57665e,#a9bab0);--leaf:light-dark(#0f3d2e,#0f3d2e);--sage:light-dark(#e7f1ea,#16241d);--org:#ff7a1a;--org2:light-dark(#c4540a,#ff9a4d);--line:light-dark(#dfe9e2,#24352c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px)}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;white-space:nowrap}
+a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.mark svg{width:34px;height:34px;flex:none}
+.mark b{font:700 21px Fraunces,serif}
+.mark span{display:block;font-size:12px;color:var(--mute);font-weight:500;line-height:1}
+.nl{display:flex;gap:22px}
+.nl a{text-decoration:none;font-weight:500;color:var(--mute)}.nl a:hover{color:var(--ink)}
+.callsm{background:var(--leaf);color:#fff;min-height:42px;padding:0 16px;font-size:15px}
+:root[data-theme=dark] .callsm{background:#1d6b4f}
+@media(max-width:760px){.nl{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Fiesta Food Market home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0f3d2e"/><path d="M20 30c0-9 3-15 10-18-1 8-4 14-10 18z" fill="#7cc79a"/><path d="M20 30c0-7-2-12-8-15 0 7 3 12 8 15z" fill="#ff7a1a"/></svg>
+      <div><b>Fiesta</b><span>Food Market · Kew Gardens</span></div>
+    </a>
+    <nav class="nl" aria-label="Main"><a href="#new">What's new</a><a href="#fullmenu">Menu</a><a href="#rewards">Rewards</a><a href="#market">Market</a><a href="#visit">Visit</a></nav>
+    <a class="btn callsm" href="tel:+17188499665">Call us</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--sage)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.kick{display:inline-block;font:700 26px Caveat,cursive;color:var(--org2);transform:rotate(-2deg);margin-bottom:6px}
+.hero h1{font-size:clamp(42px,6.2vw,72px)}
+.hero h1 i{font-weight:500}
+.hero p{font-size:19px;color:var(--mute);max-width:30em;margin:20px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.b1{background:var(--org);color:#1a0d02}.b1:hover{background:#ff8f3d}
+.b2{border-color:var(--ink);color:var(--ink)}.b2:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:15px;font-weight:500}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts span::before{content:"✓";color:var(--org2);font-weight:700}
+.bag{width:100%;max-width:560px;height:auto;justify-self:center}
+.bag .sway{transform-origin:300px 250px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-1.5deg)}}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}.bag{max-width:420px}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kick">freshly upgraded!</span>
+      <h1>Kew Gardens' <i>fresh</i> stop for food &amp; everyday needs</h1>
+      <p>Open early till midnight with a made-to-order deli, fresh juice, fruit, salads, cookies, plants and a full shelf of groceries — all a quick walk down Lefferts Blvd.</p>
+      <div class="ctas">
+        <a class="btn b1" href="#menu">See the menu</a>
+        <a class="btn b2" href="https://www.doordash.com/search/store/fiesta%20food%20market%20kew%20gardens/">Order delivery</a>
+      </div>
+      <div class="facts"><span>Open 7 days till midnight</span><span>Parking validated</span><span>Apple Pay &amp; tap to pay</span><span>5★ on DoorDash</span></div>
+    </div>
+    <svg class="bag" viewBox="0 0 600 520" role="img" aria-label="Illustration of a grocery bag filled with fresh food, a plant and coffee">
+      <defs>
+        <linearGradient id="kraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b77d"/><stop offset="1" stop-color="#c8935a"/></linearGradient>
+        <linearGradient id="bread" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9a95b"/><stop offset="1" stop-color="#c27a32"/></linearGradient>
+        <g id="lf"><path d="M0 0c-6-30 6-58 30-70 6 28-6 56-30 70z"/></g>
+      </defs>
+      <ellipse cx="300" cy="500" rx="230" ry="16" fill="rgba(15,61,46,.16)"/>
+      <g class="sway">
+        <g transform="translate(372 72) rotate(18)"><rect x="-20" y="0" width="40" height="230" rx="20" fill="url(#bread)"/><g stroke="#9a5b20" stroke-width="5" stroke-linecap="round"><path d="M-8 34l16-10M-8 74l16-10M-8 114l16-10M-8 154l16-10"/></g></g>
+        <g fill="#2f8f5b"><use href="#lf" transform="translate(220 200) rotate(-35)"/><use href="#lf" transform="translate(240 196) rotate(-10)"/><use href="#lf" transform="translate(262 200) rotate(14)"/></g>
+        <g fill="#7cc79a"><use href="#lf" transform="translate(232 206) rotate(-22) scale(.8)"/><use href="#lf" transform="translate(256 204) rotate(2) scale(.85)"/></g>
+        <circle cx="330" cy="188" r="34" fill="#ff7a1a"/><circle cx="320" cy="176" r="8" fill="#ffb27a"/><path d="M330 154c4-8 12-12 20-12-2 8-10 12-20 12z" fill="#2f8f5b"/>
+        <circle cx="290" cy="196" r="28" fill="#e2423a"/><circle cx="282" cy="186" r="7" fill="#f28a84"/>
+      </g>
+      <path d="M150 210h300l30 280H120z" fill="url(#kraft)"/>
+      <path d="M150 210h300l-8 30H158z" fill="#b97f45"/>
+      <path d="M450 210l30 280h-22l-24-262z" fill="#b98247" opacity=".7"/>
+      <g transform="translate(300 350)"><circle r="66" fill="#0f3d2e"/><path d="M0 34c0-30 10-48 34-58-4 28-14 46-34 58z" fill="#7cc79a"/><path d="M0 34c0-24-8-40-28-50 0 24 10 40 28 50z" fill="#ff7a1a"/><text y="-34" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="17" fill="#fff">FIESTA</text></g>
+      <g transform="translate(84 300)"><path d="M0 120h70l8-30H-8z" fill="#b8552d"/><path d="M-10 84h90v12h-90z" fill="#d06a3c"/><g fill="#2f8f5b"><use href="#lf" transform="translate(34 86) rotate(-40)"/><use href="#lf" transform="translate(36 86) rotate(30)"/><use href="#lf" transform="translate(35 86) rotate(-5) scale(1.1)"/></g></g>
+      <g transform="translate(476 360)"><path d="M0 0h64l-8 110H8z" fill="#fff" stroke="#13201a" stroke-width="3"/><rect x="-4" y="-14" width="72" height="16" rx="6" fill="#13201a"/><rect x="4" y="40" width="56" height="30" fill="#0f3d2e"/><path d="M22 -26c4-8-4-12 0-20M40 -26c4-8-4-12 0-20" stroke="#a9bab0" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <g transform="translate(430 470)"><circle r="30" fill="#d9a45c"/><circle r="30" fill="none" stroke="#b9823f" stroke-width="3"/><g fill="#4a2a12"><circle cx="-10" cy="-8" r="5"/><circle cx="9" cy="-12" r="4"/><circle cx="4" cy="8" r="5"/><circle cx="-12" cy="12" r="3.5"/></g></g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.newh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:34px}
+.newh p{color:var(--mute);max-width:34em;margin:0}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nw{border-top:3px solid var(--leaf);padding-top:18px}
+:root[data-theme=dark] .nw{border-color:#2f8f5b}
+.nw svg{width:52px;height:52px;margin-bottom:12px}
+.nw h3{font-size:22px;margin-bottom:6px}
+.nw p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:900px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="new">
+  <div class="wrap">
+    <div class="newh"><h2>New inside the store</h2><p>We've put real work into the place — more on the shelves, a working deli counter and a few things you might not expect from your corner market.</p></div>
+    <div class="row">
+      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="20" width="44" height="12" rx="6" fill="#e9a95b"/><rect x="6" y="28" width="40" height="5" fill="#2f8f5b"/><rect x="6" y="32" width="40" height="5" fill="#e2423a"/><rect x="4" y="36" width="44" height="10" rx="5" fill="#d9944a"/></svg><h3>Deli counter</h3><p>Breakfast sandwiches, heroes and hot food made to order.</p></div>
+      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M4 26h44a22 18 0 0 1-44 0z" fill="#0f3d2e"/><circle cx="18" cy="22" r="7" fill="#7cc79a"/><circle cx="30" cy="20" r="7" fill="#2f8f5b"/><circle cx="24" cy="24" r="5" fill="#e2423a"/><circle cx="36" cy="24" r="4" fill="#ff7a1a"/></svg><h3>Fresh salads</h3><p>Grab-and-go salads for a lighter lunch.</p></div>
+      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 12h24l-3 34H17z" fill="#ff7a1a"/><path d="M14 12h24l-1 8H15z" fill="#ffb27a"/><path d="M30 4l-4 20" stroke="#2f8f5b" stroke-width="3" stroke-linecap="round"/></svg><h3>Fresh juice bar</h3><p>Fresh-squeezed OJ, green juice and pressed blends made to order.</p></div>
+      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 34h24l-3 14H17z" fill="#b8552d"/><path d="M26 34c0-14 6-22 16-26-1 14-7 22-16 26z" fill="#2f8f5b"/><path d="M26 34c0-11-5-18-14-22 0 11 5 18 14 22z" fill="#7cc79a"/></svg><h3>Plants &amp; flowers</h3><p>A real selection of plants and fresh flowers for home or a quick gift.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#menu{background:var(--leaf);color:#fff}
+#menu h2{color:#fff}
+#menu .sub{color:#bcd6c8;max-width:34em;margin:12px 0 30px}
+.board{background:#1c2a24;border:12px solid #7a5232;border-radius:10px;padding:clamp(22px,4vw,40px);box-shadow:inset 0 0 60px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.3)}
+.board h3{font:700 36px Caveat,cursive;color:#ffb27a;margin-bottom:10px}
+.board ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));column-gap:44px;font:600 25px/1.35 Caveat,cursive;color:#f3f1ea}
+.board li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.2);padding:6px 0}
+.board li b{font-weight:700;color:#ffd9b8;white-space:nowrap}
+</style>
+<section class="band" id="menu">
+  <div class="wrap">
+    <h2>Customer favorites</h2>
+    <p class="sub">The most-ordered items from our deli. Order at the counter, call ahead at (718) 849-9665, or get delivery.</p>
+    <div class="board"><h3>Most ordered</h3><ul id="fav"></ul></div>
+  </div>
+</section>
+
+<style>
+.full .top2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:20px}
+.full .top2 p{margin:0;color:var(--mute)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;position:sticky;top:59px;z-index:3;background:var(--bg);scrollbar-width:thin}
+.cats a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
+.cats a:hover{border-color:var(--org);color:var(--org2)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;margin-top:20px}
+.cat{break-inside:avoid;padding-top:24px}
+.cat h3{font-size:28px;display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.cat h3 small{font:500 14px Manrope,sans-serif;color:var(--mute)}
+.mi{padding:12px 0;border-bottom:1px solid var(--line)}
+.mi .r{display:flex;align-items:baseline;gap:8px}
+.mi .r b{font-weight:700}
+.mi .r i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.mi .r span{font-weight:700;color:var(--org2);white-space:nowrap}
+.mi p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:820px){.mgrid{grid-template-columns:1fr}.cats{top:58px}}
+</style>
+<section class="band full" id="fullmenu">
+  <div class="wrap">
+    <div class="top2"><h2>Full menu</h2><p>Prices as listed by the store. Juice prices at the counter.</p></div>
+    <nav class="cats" id="cats" aria-label="Menu categories"></nav>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.mk p.sub{color:var(--mute);margin:14px 0 0}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list b{font-weight:700}
+.list span{color:var(--mute);text-align:right;font-size:15px}
+@media(max-width:780px){.mk{grid-template-columns:1fr}}
+@media(max-width:520px){.list{grid-template-columns:1fr}}
+</style>
+<section class="band" id="market">
+  <div class="wrap mk">
+    <div><h2>Skip the supermarket run</h2><p class="sub">Out of milk, need something for dinner, or grabbing drinks for later — it's probably on our shelves.</p></div>
+    <ul class="list" id="list"></ul>
+  </div>
+</section>
+
+<style>
+#rewards{background:var(--org);color:#1a0d02}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.rw h2{color:#1a0d02}
+.rw .lead{font-size:19px;margin:14px 0 22px;max-width:30em}
+.steps3{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-weight:600}
+.steps3 li{display:flex;gap:12px;align-items:center}
+.steps3 b{flex:none;width:34px;height:34px;border-radius:50%;background:#1a0d02;color:#fff;display:grid;place-items:center;font-size:15px}
+.rcard{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px rgba(90,35,0,.25)}
+:root[data-theme=dark] .rcard{background:#13201a;color:#ecf3ee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rcard{background:#13201a;color:#ecf3ee}}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;background:var(--sage);border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs2 button{min-height:44px;border:0;border-radius:9px;background:transparent;font:700 15px Manrope,sans-serif;color:var(--mute);cursor:pointer}
+.tabs2 button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rcard label{display:block;font-weight:700;font-size:14px;margin:10px 0 6px}
+.rcard input{width:100%;font:600 18px Manrope,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.rcard input:focus{outline:none;border-color:var(--leaf)}
+.rcard .btn{width:100%;margin-top:14px;border:0;cursor:pointer;background:var(--leaf);color:#fff}
+:root[data-theme=dark] .rcard .btn{background:#1d6b4f}
+.rmsg{min-height:22px;margin-top:12px;font-weight:700}
+.rmsg.err{color:#c0362c}
+.lv{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}
+.lv i{aspect-ratio:1;border-radius:50% 0;transform:rotate(45deg);border:2px dashed #b9cfc3}
+.lv i.on{background:#2f8f5b;border:2px solid #2f8f5b}
+.fine{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:780px){.rw{grid-template-columns:1fr}}
+</style>
+<section class="band" id="rewards">
+  <div class="wrap rw">
+    <div>
+      <h2>Fiesta Rewards</h2>
+      <p class="lead">Get a stamp every time you buy from the deli. Collect <b class="goal">10</b> stamps and get <b class="rtext">a free sandwich</b>.</p>
+      <ol class="steps3">
+        <li><b>1</b>Join with your phone number — it's free</li>
+        <li><b>2</b>Give your number at the counter when you order</li>
+        <li><b>3</b>Hit <span class="goal">10</span> stamps and your next one's on us</li>
+      </ol>
+    </div>
+    <div class="rcard">
+      <div class="tabs2" role="tablist">
+        <button role="tab" aria-selected="true" id="tJoin">Join</button>
+        <button role="tab" aria-selected="false" id="tChk">Check my stamps</button>
+      </div>
+      <form id="rform" novalidate>
+        <div id="nameRow"><label for="rName">First name</label><input id="rName" autocomplete="given-name" maxlength="30"></div>
+        <label for="rPhone">Phone number</label>
+        <input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123">
+        <button class="btn" id="rBtn" type="submit">Join Fiesta Rewards</button>
+      </form>
+      <div class="rmsg" id="rMsg" role="status"></div>
+      <div class="lv" id="rLv" hidden></div>
+      <p class="fine">We only use your number to keep track of your stamps. No texts, no spam.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#visit{background:var(--sage)}
+.vis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+.vc{background:var(--bg);border-radius:20px;padding:clamp(22px,3.5vw,40px);border:1px solid var(--line)}
+.vc h2{margin-bottom:22px}
+.addr{font:500 clamp(24px,3vw,30px)/1.25 Fraunces,serif;margin:0 0 22px}
+.tel{display:inline-block;font:700 22px Manrope,sans-serif;color:var(--org2);text-decoration:none;margin-bottom:24px;white-space:nowrap}
+.perks{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.perks li{display:flex;gap:12px;align-items:center}
+.perks i{width:34px;height:34px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-style:normal;color:var(--leaf);font-weight:700;flex:none}
+:root[data-theme=dark] .perks i{color:#7cc79a}
+.hrs{width:100%;border-collapse:collapse;margin-bottom:12px}
+.hrs td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hrs td+td{text-align:right;color:var(--mute);white-space:nowrap}
+.hrs tr.now td{font-weight:700;color:var(--ink)}
+@media(max-width:780px){.vis{grid-template-columns:1fr}}
+</style>
+<section class="band" id="visit">
+  <div class="wrap vis">
+    <div class="vc">
+      <h2>Find us on Lefferts</h2>
+      <p class="addr">80-65 Lefferts Blvd<br>Kew Gardens, NY 11415</p>
+      <a class="tel" href="tel:+17188499665">(718) 849-9665</a>
+      <ul class="perks">
+        <li><i>P</i>Parking validated for customers</li>
+        <li><i>$</i>Cash, cards, Apple Pay &amp; contactless</li>
+        <li><i>☾</i>Open every day until midnight</li>
+      </ul>
+      <div class="ctas" style="margin-top:26px"><a class="btn b1" href="https://www.google.com/maps/search/?api=1&query=80-65+Lefferts+Blvd+Kew+Gardens+NY+11415">Get directions</a></div>
+    </div>
+    <div class="vc">
+      <h3 style="font-size:26px;margin-bottom:14px">Hours</h3>
+      <table class="hrs"><tbody id="hrs"></tbody></table>
+      <p class="note">Holiday hours may vary — give us a call.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--leaf);color:#d4e6dc}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer b{font:700 22px Fraunces,serif;color:#fff}
+footer p{margin:0;font-size:15px}
+</style>
+<footer class="band" style="padding-block:34px">
+  <div class="wrap"><b>Fiesta Food Market</b><p>80-65 Lefferts Blvd, Kew Gardens · (718) 849-9665 · © <span id="yr"></span></p></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const M=[
+["breakfast","Breakfast","Served on your choice of bread",[
+["Egg & Cheese","4.99","Choice of eggs with two slices of any cheese"],
+["Bacon, Egg & Cheese","7.49","Fluffy scrambled eggs with bacon & cheese"],
+["Ham, Egg & Cheese","7.49","Boiled ham with your choice of egg style and cheese"],
+["Turkey or Turkey Bacon, Egg & Cheese","8.99","Two eggs your way with any type of cheese"],
+["Pastrami, Egg & Cheese","9.99","Hot pastrami with eggs your way and choice of cheese"],
+["Chorizo, Egg & Cheese","9.99","Mexican chorizo with jalapeño, eggs your way and choice of cheese"],
+["Cream Cheese","4.49","Creamy cream cheese on your choice of bread"],
+["Cream Cheese & Bacon","7.99","Cream cheese with crispy bacon"],
+["Eggs","4.49","Choice of eggs, cooked with oil or butter"]]],
+["omelets","Omelets","",[
+["Cheese Omelet","6.99","Any two cheeses"],
+["Spanish Omelet","8.99","Peppers, onions & tomato"],
+["Greek Omelet","8.99","Onions, black olives & feta"],
+["Meat Omelet","9.99","Ham, choice of turkey & choice of cheese"],
+["Western Omelet","9.99","Peppers, onions, tomato, ham & cheese"],
+["Italian Omelet","9.99","Peppers, tomato, mozzarella & salami"]]],
+["sandwiches","New York Classic Sandwiches","",[
+["Customer Special","8.99+","Your choice of meat with lettuce, tomato, cheese & mayo"],
+["Chop Cheese","9.99","Ground beef, melted American cheese, onions & peppers"],
+["Philly Cheese Steak","9.99","Steak, loaded American cheese, peppers & onions"],
+["South of the Border","9.99","Chipotle chicken, lettuce, tomato, Colby pepper jack & mayo"],
+["Sweet Thing","9.99","Maple honey turkey, lettuce, tomato & Muenster"],
+["Santa Fe","9.99","Sausalito turkey, lettuce, tomato & jalapeño pepper jack"],
+["American","","Boiled ham, lettuce, tomato, American cheese & mayo"],
+["Grilled Chicken / Chicken Cutlet","10.99","Classic grilled chicken or crispy breaded cutlet with lettuce"],
+["Mexican Chorizo","10.99","Chorizo cooked with onions & peppers, lettuce, tomato & cheese"],
+["East Coast","11.99","Roast beef, lettuce, tomato & cheddar with horseradish"]]],
+["paninis","Panini Sandwiches","Pressed hot",[
+["Zurich","11.99","Grilled chicken loaded with white American cheese"],
+["St. Petersburg","12.49","Roast beef loaded with pepper jack cheese"],
+["Kiev","12.99","Breaded chicken, bacon, Muenster & romaine"],
+["Reuben","12.99","Hot pastrami, sauerkraut, Swiss & Thousand Island"]]],
+["wraps","Wraps","",[
+["Chicken Caesar","10.99","Grilled chicken, romaine, Caesar dressing & parmesan"],
+["Italian Chicken","10.99","Grilled chicken, mozzarella, tomato & pesto"],
+["Tuna Lettuce","10.99","Tuna wrapped in layers of fresh lettuce with tomato & mayo"],
+["Chicken Club","","Crispy breaded chicken, bacon, lettuce, tomato, cheese & mayo"]]],
+["burgers","Burgers","",[
+["Hamburger","9.49","Flame-grilled Angus beef patty with cheese, lettuce, tomato & onion"],
+["Deluxe Burger","12.49","Flame-grilled Angus beef burger with cheese, lettuce, tomato & onion"],
+["Chicken Burger","","Breaded chicken breast with cheese, lettuce, tomato, onion & pickle"]]],
+["salads","Salads","",[
+["Garden Salad","10.99","Mixed greens, cucumbers, tomatoes, mushrooms & croutons"],
+["Greek Salad","11.99","Cherry tomatoes, onions, cucumbers, feta & green peppers"],
+["Chicken Caesar Salad","11.99","Grilled chicken breast, romaine hearts & croutons"],
+["Chef's Salad","","Mixed greens, ham, turkey, American & cheddar, tomatoes, hard-boiled egg"]]],
+["sides","Sides","",[
+["Hash Browns","5.49","Two crispy potato patties"],
+["French Fries","6.49","Crispy long-cut fries"],
+["Cheese Fries","7.49","Fries loaded with cheddar cheese"],
+["Mozzarella Sticks (6)","8.99","Seasoned breadcrumbs, served with marinara"]]],
+["juice","Fresh Juice","Made with fresh fruit & vegetables",[
+["Fresh-Squeezed Orange Juice","","Fresh oranges, no added preservatives"],
+["Green Juice","","Celery, kale, spinach, cucumber, a hint of lime & green apple"],
+["Hang Over","","Apple, lemon, beet, ginger & carrot"],
+["Energy Booster","","Orange, apple, celery & carrot"],
+["Cold Buster","","Cucumber, spinach & carrot"],
+["Liver Cleansing","","Celery & carrot"],
+["Diabetes Helper","","Celery, beets & carrot"],
+["Hypertension","","Spinach, carrot & pineapple"]]]];
+const fav=[["Egg & Cheese","4.99"],["Bacon, Egg & Cheese","7.49"],["Cream Cheese & Bacon","7.99"],["Chop Cheese","9.99"],["Pastrami, Egg & Cheese","9.99"],["Philly Cheese Steak","9.99"],["Hash Browns","5.49"],["Mozzarella Sticks","8.99"],["Fresh-Squeezed OJ",""],["Green Juice",""]];
+const pr=v=>v?"$"+v:"";
+document.getElementById("fav").innerHTML=fav.map(([n,p])=>`<li>${esc(n)}<b>${esc(pr(p))}</b></li>`).join("");
+document.getElementById("cats").innerHTML=M.map(([id,t])=>`<a href="#${id}">${esc(t.replace("New York Classic ","").replace("Panini Sandwiches","Paninis"))}</a>`).join("");
+document.getElementById("mgrid").innerHTML=M.map(([id,t,sub,items])=>`<div class="cat" id="${id}"><h3>${esc(t)}${sub?` <small>${esc(sub)}</small>`:""}</h3>${items.map(([n,p,d])=>`<div class="mi"><div class="r"><b>${esc(n)}</b><i></i><span>${esc(pr(p))}</span></div><p>${esc(d)}</p></div>`).join("")}</div>`).join("");
+const list=[["Fresh fruit","Produce picked for the week"],["Dairy & eggs","Milk, eggs, butter"],["Bread & bakery","Loaves, rolls, cookies"],["Pantry","Rice, pasta, canned goods"],["Cold drinks","Soda, juice, water"],["Beer","Ice cold, domestic & imported"],["Snacks","Chips, candy, sweets"],["Household","Paper, cleaning, basics"],["Plants & flowers","Fresh greenery by the door"]];
+document.getElementById("list").innerHTML=list.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("");
+const days=[["Monday","6 AM – midnight"],["Tuesday","6 AM – midnight"],["Wednesday","6 AM – midnight"],["Thursday","6 AM – midnight"],["Friday","6:30 AM – midnight"],["Saturday","6:30 AM – midnight"],["Sunday","7 AM – midnight"]],t=(new Date().getDay()+6)%7;
+document.getElementById("hrs").innerHTML=days.map(([d,h],i)=>`<tr${i===t?' class="now"':''}><td>${d}${i===t?" (today)":""}</td><td>${h}</td></tr>`).join("");
+
+let mode="join";
+const setMode=m=>{mode=m;document.getElementById("tJoin").setAttribute("aria-selected",m==="join");document.getElementById("tChk").setAttribute("aria-selected",m==="check");document.getElementById("nameRow").hidden=m!=="join";document.getElementById("rBtn").textContent=m==="join"?"Join Fiesta Rewards":"Check my stamps";rMsg("");document.getElementById("rLv").hidden=true};
+const rMsg=(t,bad)=>{const e=document.getElementById("rMsg");e.textContent=t;e.className="rmsg"+(bad?" err":"")};
+const leaves=(n,g)=>{const e=document.getElementById("rLv");e.style.gridTemplateColumns=`repeat(${Math.min(g,10)},minmax(0,1fr))`;e.innerHTML=Array.from({length:g},(_,i)=>`<i class="${i<Math.min(n,g)?"on":""}"></i>`).join("");e.hidden=false};
+const setGoal=(g,r)=>{document.querySelectorAll(".goal").forEach(x=>x.textContent=g);if(r)document.querySelectorAll(".rtext").forEach(x=>x.textContent=r)};
+document.getElementById("tJoin").onclick=()=>setMode("join");
+document.getElementById("tChk").onclick=()=>setMode("check");
+document.getElementById("rform").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const phone=document.getElementById("rPhone").value,name=document.getElementById("rName").value;
+  const digits=phone.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
+  if(digits.length!==10){rMsg("Enter a 10-digit phone number.",true);return}
+  if(mode==="join"&&!name.trim()){rMsg("Enter your first name.",true);return}
+  rMsg("One sec…");
+  let d;
+  try{const r=await fetch("/api/rewards",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:mode,phone,name})});d=await r.json()}
+  catch(err){rMsg("Rewards sign-up turns on when the site is live.",true);return}
+  if(d.error){rMsg(d.error,true);return}
+  setGoal(d.goal,d.reward);
+  if(mode==="join"){rMsg(d.already?`You're already a member — ${d.stamps} of ${d.goal} stamps.`:"You're in! Give your number at the counter to get stamps.");leaves(d.stamps,d.goal)}
+  else if(!d.found){rMsg("No account with that number yet — switch to Join.",true)}
+  else{rMsg(d.ready?`You have ${d.stamps} stamps — your reward is ready! Ask at the counter.`:`${d.stamps} of ${d.goal} stamps. ${d.goal-d.stamps} to go!`);leaves(d.stamps,d.goal)}
+});
+document.getElementById("yr").textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
