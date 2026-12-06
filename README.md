@@ -26,7 +26,7 @@ netlify deploy --prod
 ## Settings (Netlify → Site configuration → Environment variables)
 | Name | Example | Required |
 |---|---|---|
-| `STAFF_PIN` | `482913` | Yes. Use 6+ digits and give it only to staff. |
+| `STAFF_PIN` | `your-secret-pin` | Yes. Use 6+ digits and give it only to staff. |
 | `REWARD_GOAL` | `10` | No. Stamps needed for a reward (default 10). |
 | `REWARD_TEXT` | `a free sandwich` | No. What the reward is. |
 
