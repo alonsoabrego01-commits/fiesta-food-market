@@ -27,6 +27,8 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;white-space:nowrap}
 a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
 .note{font-size:13px;color:var(--mute)}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(bn) h1,:lang(bn) h2,:lang(bn) h3,:lang(ru) .kick{font-family:Manrope,system-ui,"Noto Sans Bengali","Noto Sans KR","PingFang SC","Microsoft YaHei",sans-serif;font-weight:800}
+body{font-family:Manrope,system-ui,"Noto Sans Bengali","Noto Sans KR","PingFang SC",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -43,6 +45,12 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
 .nl a{text-decoration:none;font-weight:500;color:var(--mute)}.nl a:hover{color:var(--ink)}
 .callsm{background:var(--leaf);color:#fff;min-height:42px;padding:0 16px;font-size:15px}
 :root[data-theme=dark] .callsm{background:#1d6b4f}
+.langbar{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px) 10px;scrollbar-width:none;max-width:1240px;margin:0 auto}
+.langbar::-webkit-scrollbar{display:none}
+.langbar button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.langbar button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+:root[data-theme=dark] .langbar button[aria-pressed=true]{background:#1d6b4f;border-color:#1d6b4f}
+.langbar button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
 @media(max-width:760px){.nl{display:none}}
 </style>
 <header class="top">
@@ -51,9 +59,10 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0f3d2e"/><path d="M20 30c0-9 3-15 10-18-1 8-4 14-10 18z" fill="#7cc79a"/><path d="M20 30c0-7-2-12-8-15 0 7 3 12 8 15z" fill="#ff7a1a"/></svg>
       <div><b>Fiesta</b><span>Food Market · Kew Gardens</span></div>
     </a>
-    <nav class="nl" aria-label="Main"><a href="#new">What's new</a><a href="#fullmenu">Menu</a><a href="#rewards">Rewards</a><a href="#market">Market</a><a href="#visit">Visit</a></nav>
-    <a class="btn callsm" href="tel:+17188499665">Call us</a>
+    <nav class="nl" aria-label="Main"><a href="#new" data-t="nav_new">What's new</a><a href="#fullmenu" data-t="nav_menu">Menu</a><a href="#rewards" data-t="nav_rewards">Rewards</a><a href="#market" data-t="nav_market">Market</a><a href="#visit" data-t="nav_visit">Visit</a></nav>
+    <a class="btn callsm" href="tel:+17188499665" data-t="call">Call us</a>
   </div>
+  <div class="langbar" id="langbar" role="group" aria-label="Language / Idioma / 语言 / ভাষা / 언어 / Язык"></div>
 </header>
 
 <style>
@@ -77,14 +86,14 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
 <section class="hero band" id="top">
   <div class="wrap">
     <div>
-      <span class="kick">freshly upgraded!</span>
-      <h1>Kew Gardens' <i>fresh</i> stop for food &amp; everyday needs</h1>
-      <p>Open early till midnight with a made-to-order deli, fresh juice, fruit, salads, cookies, plants and a full shelf of groceries — all a quick walk down Lefferts Blvd.</p>
+      <span class="kick" data-t="kick">freshly upgraded!</span>
+      <h1 data-th="h1">Kew Gardens' <i>fresh</i> stop for food &amp; everyday needs</h1>
+      <p data-t="hero_p">Open early till midnight with a made-to-order deli, fresh juice, fruit, salads, cookies, plants and a full shelf of groceries — all a quick walk down Lefferts Blvd.</p>
       <div class="ctas">
-        <a class="btn b1" href="#menu">See the menu</a>
-        <a class="btn b2" href="https://www.doordash.com/search/store/fiesta%20food%20market%20kew%20gardens/">Order delivery</a>
+        <a class="btn b1" href="#menu" data-t="see_menu">See the menu</a>
+        <a class="btn b2" href="https://www.doordash.com/search/store/fiesta%20food%20market%20kew%20gardens/" data-t="order">Order delivery</a>
       </div>
-      <div class="facts"><span>Open 7 days till midnight</span><span>Parking validated</span><span>Apple Pay &amp; tap to pay</span><span>5★ on DoorDash</span></div>
+      <div class="facts"><span data-t="f1">Open 7 days till midnight</span><span data-t="f2">Parking validated</span><span data-t="f3">Apple Pay &amp; tap to pay</span><span data-t="f4">5★ on DoorDash</span></div>
     </div>
     <svg class="bag" viewBox="0 0 600 520" role="img" aria-label="Illustration of a grocery bag filled with fresh food, a plant and coffee">
       <defs>
@@ -125,12 +134,12 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
 </style>
 <section class="band" id="new">
   <div class="wrap">
-    <div class="newh"><h2>New inside the store</h2><p>We've put real work into the place — more on the shelves, a working deli counter and a few things you might not expect from your corner market.</p></div>
+    <div class="newh"><h2 data-t="new_h">New inside the store</h2><p data-t="new_p">We've put real work into the place — more on the shelves, a working deli counter and a few things you might not expect from your corner market.</p></div>
     <div class="row">
-      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="20" width="44" height="12" rx="6" fill="#e9a95b"/><rect x="6" y="28" width="40" height="5" fill="#2f8f5b"/><rect x="6" y="32" width="40" height="5" fill="#e2423a"/><rect x="4" y="36" width="44" height="10" rx="5" fill="#d9944a"/></svg><h3>Deli counter</h3><p>Breakfast sandwiches, heroes and hot food made to order.</p></div>
-      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M4 26h44a22 18 0 0 1-44 0z" fill="#0f3d2e"/><circle cx="18" cy="22" r="7" fill="#7cc79a"/><circle cx="30" cy="20" r="7" fill="#2f8f5b"/><circle cx="24" cy="24" r="5" fill="#e2423a"/><circle cx="36" cy="24" r="4" fill="#ff7a1a"/></svg><h3>Fresh salads</h3><p>Grab-and-go salads for a lighter lunch.</p></div>
-      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 12h24l-3 34H17z" fill="#ff7a1a"/><path d="M14 12h24l-1 8H15z" fill="#ffb27a"/><path d="M30 4l-4 20" stroke="#2f8f5b" stroke-width="3" stroke-linecap="round"/></svg><h3>Fresh juice bar</h3><p>Fresh-squeezed OJ, green juice and pressed blends made to order.</p></div>
-      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 34h24l-3 14H17z" fill="#b8552d"/><path d="M26 34c0-14 6-22 16-26-1 14-7 22-16 26z" fill="#2f8f5b"/><path d="M26 34c0-11-5-18-14-22 0 11 5 18 14 22z" fill="#7cc79a"/></svg><h3>Plants &amp; flowers</h3><p>A real selection of plants and fresh flowers for home or a quick gift.</p></div>
+      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="20" width="44" height="12" rx="6" fill="#e9a95b"/><rect x="6" y="28" width="40" height="5" fill="#2f8f5b"/><rect x="6" y="32" width="40" height="5" fill="#e2423a"/><rect x="4" y="36" width="44" height="10" rx="5" fill="#d9944a"/></svg><h3 data-t="n1h">Deli counter</h3><p data-t="n1p">Breakfast sandwiches, heroes and hot food made to order.</p></div>
+      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M4 26h44a22 18 0 0 1-44 0z" fill="#0f3d2e"/><circle cx="18" cy="22" r="7" fill="#7cc79a"/><circle cx="30" cy="20" r="7" fill="#2f8f5b"/><circle cx="24" cy="24" r="5" fill="#e2423a"/><circle cx="36" cy="24" r="4" fill="#ff7a1a"/></svg><h3 data-t="n2h">Fresh salads</h3><p data-t="n2p">Grab-and-go salads for a lighter lunch.</p></div>
+      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 12h24l-3 34H17z" fill="#ff7a1a"/><path d="M14 12h24l-1 8H15z" fill="#ffb27a"/><path d="M30 4l-4 20" stroke="#2f8f5b" stroke-width="3" stroke-linecap="round"/></svg><h3 data-t="n3h">Fresh juice bar</h3><p data-t="n3p">Fresh-squeezed OJ, green juice and pressed blends made to order.</p></div>
+      <div class="nw"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 34h24l-3 14H17z" fill="#b8552d"/><path d="M26 34c0-14 6-22 16-26-1 14-7 22-16 26z" fill="#2f8f5b"/><path d="M26 34c0-11-5-18-14-22 0 11 5 18 14 22z" fill="#7cc79a"/></svg><h3 data-t="n4h">Plants &amp; flowers</h3><p data-t="n4p">A real selection of plants and fresh flowers for home or a quick gift.</p></div>
     </div>
   </div>
 </section>
@@ -147,16 +156,16 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
 </style>
 <section class="band" id="menu">
   <div class="wrap">
-    <h2>Customer favorites</h2>
-    <p class="sub">The most-ordered items from our deli. Order at the counter, call ahead at (718) 849-9665, or get delivery.</p>
-    <div class="board"><h3>Most ordered</h3><ul id="fav"></ul></div>
+    <h2 data-t="fav_h">Customer favorites</h2>
+    <p class="sub" data-t="fav_p">The most-ordered items from our deli. Order at the counter, call ahead at (718) 849-9665, or get delivery.</p>
+    <div class="board"><h3 data-t="fav_b">Most ordered</h3><ul id="fav"></ul></div>
   </div>
 </section>
 
 <style>
 .full .top2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:20px}
 .full .top2 p{margin:0;color:var(--mute)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;position:sticky;top:59px;z-index:3;background:var(--bg);scrollbar-width:thin}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;position:sticky;top:var(--hh,100px);z-index:3;background:var(--bg);scrollbar-width:thin}
 .cats a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
 .cats a:hover{border-color:var(--org);color:var(--org2)}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;margin-top:20px}
@@ -169,11 +178,11 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
 .mi .r i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
 .mi .r span{font-weight:700;color:var(--org2);white-space:nowrap}
 .mi p{margin:2px 0 0;font-size:15px;color:var(--mute)}
-@media(max-width:820px){.mgrid{grid-template-columns:1fr}.cats{top:58px}}
+@media(max-width:820px){.mgrid{grid-template-columns:1fr}}
 </style>
 <section class="band full" id="fullmenu">
   <div class="wrap">
-    <div class="top2"><h2>Full menu</h2><p>Prices as listed by the store. Juice prices at the counter.</p></div>
+    <div class="top2"><h2 data-t="full_h">Full menu</h2><p data-t="full_p">Prices as listed by the store. Juice prices at the counter.</p></div>
     <nav class="cats" id="cats" aria-label="Menu categories"></nav>
     <div class="mgrid" id="mgrid"></div>
   </div>
@@ -191,7 +200,7 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
 </style>
 <section class="band" id="market">
   <div class="wrap mk">
-    <div><h2>Skip the supermarket run</h2><p class="sub">Out of milk, need something for dinner, or grabbing drinks for later — it's probably on our shelves.</p></div>
+    <div><h2 data-t="mk_h">Skip the supermarket run</h2><p class="sub" data-t="mk_p">Out of milk, need something for dinner, or grabbing drinks for later — it's probably on our shelves.</p></div>
     <ul class="list" id="list"></ul>
   </div>
 </section>
@@ -227,27 +236,27 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
   <div class="wrap rw">
     <div>
       <h2>Fiesta Rewards</h2>
-      <p class="lead">Get a stamp every time you buy from the deli. Collect <b class="goal">10</b> stamps and get <b class="rtext">a free sandwich</b>.</p>
+      <p class="lead" id="rwLead">Get a stamp every time you buy from the deli. Collect <b class="goal">10</b> stamps and get <b class="rtext">a free sandwich</b>.</p>
       <ol class="steps3">
-        <li><b>1</b>Join with your phone number — it's free</li>
-        <li><b>2</b>Give your number at the counter when you order</li>
-        <li><b>3</b>Hit <span class="goal">10</span> stamps and your next one's on us</li>
+        <li><b>1</b><span data-t="rw1">Join with your phone number — it's free</span></li>
+        <li><b>2</b><span data-t="rw2">Give your number at the counter when you order</span></li>
+        <li><b>3</b><span id="rw3">Hit 10 stamps and your next one's on us</span></li>
       </ol>
     </div>
     <div class="rcard">
       <div class="tabs2" role="tablist">
-        <button role="tab" aria-selected="true" id="tJoin">Join</button>
-        <button role="tab" aria-selected="false" id="tChk">Check my stamps</button>
+        <button role="tab" aria-selected="true" id="tJoin" data-t="tab_join">Join</button>
+        <button role="tab" aria-selected="false" id="tChk" data-t="tab_check">Check my stamps</button>
       </div>
       <form id="rform" novalidate>
-        <div id="nameRow"><label for="rName">First name</label><input id="rName" autocomplete="given-name" maxlength="30"></div>
-        <label for="rPhone">Phone number</label>
+        <div id="nameRow"><label for="rName" data-t="lbl_name">First name</label><input id="rName" autocomplete="given-name" maxlength="30"></div>
+        <label for="rPhone" data-t="lbl_phone">Phone number</label>
         <input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123">
         <button class="btn" id="rBtn" type="submit">Join Fiesta Rewards</button>
       </form>
       <div class="rmsg" id="rMsg" role="status"></div>
       <div class="lv" id="rLv" hidden></div>
-      <p class="fine">We only use your number to keep track of your stamps. No texts, no spam.</p>
+      <p class="fine" data-t="fine">We only use your number to keep track of your stamps. No texts, no spam.</p>
     </div>
   </div>
 </section>
@@ -267,26 +276,35 @@ a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
 .hrs td{padding:10px 0;border-bottom:1px solid var(--line)}
 .hrs td+td{text-align:right;color:var(--mute);white-space:nowrap}
 .hrs tr.now td{font-weight:700;color:var(--ink)}
-@media(max-width:780px){.vis{grid-template-columns:1fr}}
+.dirl{font-weight:700;margin:26px 0 0;color:var(--mute);font-size:15px}
+.mapbtns{margin-top:10px}
+.mapb{background:var(--bg);color:var(--ink);border:2px solid var(--line);gap:10px}.mapb:hover{border-color:var(--leaf)}
+.mapb svg{width:22px;height:22px;flex:none}
+.mapwrap{grid-column:1/-1;position:relative;height:340px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.mapfb{color:var(--mute);font-size:15px}
+.mapwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:780px){.vis{grid-template-columns:1fr}.mapwrap{height:280px}}
 </style>
 <section class="band" id="visit">
   <div class="wrap vis">
     <div class="vc">
-      <h2>Find us on Lefferts</h2>
+      <h2 data-t="visit_h">Find us on Lefferts</h2>
       <p class="addr">80-65 Lefferts Blvd<br>Kew Gardens, NY 11415</p>
       <a class="tel" href="tel:+17188499665">(718) 849-9665</a>
       <ul class="perks">
-        <li><i>P</i>Parking validated for customers</li>
-        <li><i>$</i>Cash, cards, Apple Pay &amp; contactless</li>
-        <li><i>☾</i>Open every day until midnight</li>
+        <li><i>P</i><span data-t="v1">Parking validated for customers</span></li>
+        <li><i>$</i><span data-t="v2">Cash, cards, Apple Pay &amp; contactless</span></li>
+        <li><i>☾</i><span data-t="v3">Open every day until midnight</span></li>
       </ul>
-      <div class="ctas" style="margin-top:26px"><a class="btn b1" href="https://www.google.com/maps/search/?api=1&query=80-65+Lefferts+Blvd+Kew+Gardens+NY+11415">Get directions</a></div>
+      <p class="dirl" data-t="dir">Directions</p>
+      <div class="ctas mapbtns"><a class="btn mapb" data-map="g" href="https://www.google.com/maps/dir/?api=1&amp;destination=80-65+Lefferts+Blvd+Kew+Gardens+NY+11415"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#ea4335"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>Google Maps</a><a class="btn mapb" data-map="a" href="https://maps.apple.com/?daddr=80-65+Lefferts+Blvd,+Kew+Gardens,+NY+11415"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#34c759"/><path d="M7 17l5-11 5 11-5-3z" fill="#fff"/></svg>Apple Maps</a></div>
     </div>
     <div class="vc">
-      <h3 style="font-size:26px;margin-bottom:14px">Hours</h3>
+      <h3 style="font-size:26px;margin-bottom:14px" data-t="hours_h">Hours</h3>
       <table class="hrs"><tbody id="hrs"></tbody></table>
-      <p class="note">Holiday hours may vary — give us a call.</p>
+      <p class="note" data-t="hours_note">Holiday hours may vary — give us a call.</p>
     </div>
+    <div class="mapwrap"><span class="mapfb" data-t="map_fb">Map loads on the live site</span><iframe id="mapframe" title="Map to Fiesta Food Market" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-base="https://www.google.com/maps?q=Fiesta+Food+Market,+80-65+Lefferts+Blvd,+Kew+Gardens,+NY+11415&amp;output=embed" src="https://www.google.com/maps?q=Fiesta+Food+Market,+80-65+Lefferts+Blvd,+Kew+Gardens,+NY+11415&amp;output=embed"></iframe></div>
   </div>
 </section>
 
@@ -303,103 +321,265 @@ footer p{margin:0;font-size:15px}
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const M=[
-["breakfast","Breakfast","Served on your choice of bread",[
-["Egg & Cheese","4.99","Choice of eggs with two slices of any cheese"],
-["Bacon, Egg & Cheese","7.49","Fluffy scrambled eggs with bacon & cheese"],
-["Ham, Egg & Cheese","7.49","Boiled ham with your choice of egg style and cheese"],
-["Turkey or Turkey Bacon, Egg & Cheese","8.99","Two eggs your way with any type of cheese"],
-["Pastrami, Egg & Cheese","9.99","Hot pastrami with eggs your way and choice of cheese"],
-["Chorizo, Egg & Cheese","9.99","Mexican chorizo with jalapeño, eggs your way and choice of cheese"],
-["Cream Cheese","4.49","Creamy cream cheese on your choice of bread"],
-["Cream Cheese & Bacon","7.99","Cream cheese with crispy bacon"],
-["Eggs","4.49","Choice of eggs, cooked with oil or butter"]]],
-["omelets","Omelets","",[
-["Cheese Omelet","6.99","Any two cheeses"],
-["Spanish Omelet","8.99","Peppers, onions & tomato"],
-["Greek Omelet","8.99","Onions, black olives & feta"],
-["Meat Omelet","9.99","Ham, choice of turkey & choice of cheese"],
-["Western Omelet","9.99","Peppers, onions, tomato, ham & cheese"],
-["Italian Omelet","9.99","Peppers, tomato, mozzarella & salami"]]],
-["sandwiches","New York Classic Sandwiches","",[
-["Customer Special","8.99+","Your choice of meat with lettuce, tomato, cheese & mayo"],
-["Chop Cheese","9.99","Ground beef, melted American cheese, onions & peppers"],
-["Philly Cheese Steak","9.99","Steak, loaded American cheese, peppers & onions"],
-["South of the Border","9.99","Chipotle chicken, lettuce, tomato, Colby pepper jack & mayo"],
-["Sweet Thing","9.99","Maple honey turkey, lettuce, tomato & Muenster"],
-["Santa Fe","9.99","Sausalito turkey, lettuce, tomato & jalapeño pepper jack"],
-["American","","Boiled ham, lettuce, tomato, American cheese & mayo"],
-["Grilled Chicken / Chicken Cutlet","10.99","Classic grilled chicken or crispy breaded cutlet with lettuce"],
-["Mexican Chorizo","10.99","Chorizo cooked with onions & peppers, lettuce, tomato & cheese"],
-["East Coast","11.99","Roast beef, lettuce, tomato & cheddar with horseradish"]]],
-["paninis","Panini Sandwiches","Pressed hot",[
-["Zurich","11.99","Grilled chicken loaded with white American cheese"],
-["St. Petersburg","12.49","Roast beef loaded with pepper jack cheese"],
-["Kiev","12.99","Breaded chicken, bacon, Muenster & romaine"],
-["Reuben","12.99","Hot pastrami, sauerkraut, Swiss & Thousand Island"]]],
-["wraps","Wraps","",[
-["Chicken Caesar","10.99","Grilled chicken, romaine, Caesar dressing & parmesan"],
-["Italian Chicken","10.99","Grilled chicken, mozzarella, tomato & pesto"],
-["Tuna Lettuce","10.99","Tuna wrapped in layers of fresh lettuce with tomato & mayo"],
-["Chicken Club","","Crispy breaded chicken, bacon, lettuce, tomato, cheese & mayo"]]],
-["burgers","Burgers","",[
-["Hamburger","9.49","Flame-grilled Angus beef patty with cheese, lettuce, tomato & onion"],
-["Deluxe Burger","12.49","Flame-grilled Angus beef burger with cheese, lettuce, tomato & onion"],
-["Chicken Burger","","Breaded chicken breast with cheese, lettuce, tomato, onion & pickle"]]],
-["salads","Salads","",[
-["Garden Salad","10.99","Mixed greens, cucumbers, tomatoes, mushrooms & croutons"],
-["Greek Salad","11.99","Cherry tomatoes, onions, cucumbers, feta & green peppers"],
-["Chicken Caesar Salad","11.99","Grilled chicken breast, romaine hearts & croutons"],
-["Chef's Salad","","Mixed greens, ham, turkey, American & cheddar, tomatoes, hard-boiled egg"]]],
-["sides","Sides","",[
-["Hash Browns","5.49","Two crispy potato patties"],
-["French Fries","6.49","Crispy long-cut fries"],
-["Cheese Fries","7.49","Fries loaded with cheddar cheese"],
-["Mozzarella Sticks (6)","8.99","Seasoned breadcrumbs, served with marinara"]]],
-["juice","Fresh Juice","Made with fresh fruit & vegetables",[
-["Fresh-Squeezed Orange Juice","","Fresh oranges, no added preservatives"],
-["Green Juice","","Celery, kale, spinach, cucumber, a hint of lime & green apple"],
-["Hang Over","","Apple, lemon, beet, ginger & carrot"],
-["Energy Booster","","Orange, apple, celery & carrot"],
-["Cold Buster","","Cucumber, spinach & carrot"],
-["Liver Cleansing","","Celery & carrot"],
-["Diabetes Helper","","Celery, beets & carrot"],
-["Hypertension","","Spinach, carrot & pineapple"]]]];
-const fav=[["Egg & Cheese","4.99"],["Bacon, Egg & Cheese","7.49"],["Cream Cheese & Bacon","7.99"],["Chop Cheese","9.99"],["Pastrami, Egg & Cheese","9.99"],["Philly Cheese Steak","9.99"],["Hash Browns","5.49"],["Mozzarella Sticks","8.99"],["Fresh-Squeezed OJ",""],["Green Juice",""]];
-const pr=v=>v?"$"+v:"";
-document.getElementById("fav").innerHTML=fav.map(([n,p])=>`<li>${esc(n)}<b>${esc(pr(p))}</b></li>`).join("");
-document.getElementById("cats").innerHTML=M.map(([id,t])=>`<a href="#${id}">${esc(t.replace("New York Classic ","").replace("Panini Sandwiches","Paninis"))}</a>`).join("");
-document.getElementById("mgrid").innerHTML=M.map(([id,t,sub,items])=>`<div class="cat" id="${id}"><h3>${esc(t)}${sub?` <small>${esc(sub)}</small>`:""}</h3>${items.map(([n,p,d])=>`<div class="mi"><div class="r"><b>${esc(n)}</b><i></i><span>${esc(pr(p))}</span></div><p>${esc(d)}</p></div>`).join("")}</div>`).join("");
-const list=[["Fresh fruit","Produce picked for the week"],["Dairy & eggs","Milk, eggs, butter"],["Bread & bakery","Loaves, rolls, cookies"],["Pantry","Rice, pasta, canned goods"],["Cold drinks","Soda, juice, water"],["Beer","Ice cold, domestic & imported"],["Snacks","Chips, candy, sweets"],["Household","Paper, cleaning, basics"],["Plants & flowers","Fresh greenery by the door"]];
-document.getElementById("list").innerHTML=list.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("");
-const days=[["Monday","6 AM – midnight"],["Tuesday","6 AM – midnight"],["Wednesday","6 AM – midnight"],["Thursday","6 AM – midnight"],["Friday","6:30 AM – midnight"],["Saturday","6:30 AM – midnight"],["Sunday","7 AM – midnight"]],t=(new Date().getDay()+6)%7;
-document.getElementById("hrs").innerHTML=days.map(([d,h],i)=>`<tr${i===t?' class="now"':''}><td>${d}${i===t?" (today)":""}</td><td>${h}</td></tr>`).join("");
+const $=id=>document.getElementById(id);
+const fill=(s,o)=>String(s).replace(/\{(\w)\}/g,(_,k)=>o[k]??"");
 
-let mode="join";
-const setMode=m=>{mode=m;document.getElementById("tJoin").setAttribute("aria-selected",m==="join");document.getElementById("tChk").setAttribute("aria-selected",m==="check");document.getElementById("nameRow").hidden=m!=="join";document.getElementById("rBtn").textContent=m==="join"?"Join Fiesta Rewards":"Check my stamps";rMsg("");document.getElementById("rLv").hidden=true};
-const rMsg=(t,bad)=>{const e=document.getElementById("rMsg");e.textContent=t;e.className="rmsg"+(bad?" err":"")};
-const leaves=(n,g)=>{const e=document.getElementById("rLv");e.style.gridTemplateColumns=`repeat(${Math.min(g,10)},minmax(0,1fr))`;e.innerHTML=Array.from({length:g},(_,i)=>`<i class="${i<Math.min(n,g)?"on":""}"></i>`).join("");e.hidden=false};
-const setGoal=(g,r)=>{document.querySelectorAll(".goal").forEach(x=>x.textContent=g);if(r)document.querySelectorAll(".rtext").forEach(x=>x.textContent=r)};
-document.getElementById("tJoin").onclick=()=>setMode("join");
-document.getElementById("tChk").onclick=()=>setMode("check");
-document.getElementById("rform").addEventListener("submit",async e=>{
+/* ---------- languages: the 5 most-spoken in Queens after English (Census ACS) ---------- */
+const LANGS=[["en","English","en-US"],["es","Español","es-US"],["zh","中文","zh-CN"],["bn","বাংলা","bn-BD"],["ko","한국어","ko-KR"],["ru","Русский","ru-RU"]];
+
+const T={
+en:{nav_new:"What's new",nav_menu:"Menu",nav_rewards:"Rewards",nav_market:"Market",nav_visit:"Visit",call:"Call us",kick:"freshly upgraded!",
+h1:"Kew Gardens' <i>fresh</i> stop for food &amp; everyday needs",hero_p:"Open early till midnight with a made-to-order deli, fresh juice, fruit, salads, cookies, plants and a full shelf of groceries — all a quick walk down Lefferts Blvd.",
+see_menu:"See the menu",order:"Order delivery",f1:"Open 7 days till midnight",f2:"Parking validated",f3:"Apple Pay & tap to pay",f4:"5★ on DoorDash",
+new_h:"New inside the store",new_p:"We've put real work into the place — more on the shelves, a working deli counter and a few things you might not expect from your corner market.",
+n1h:"Deli counter",n1p:"Breakfast sandwiches, heroes and hot food made to order.",n2h:"Fresh salads",n2p:"Grab-and-go salads for a lighter lunch.",n3h:"Fresh juice bar",n3p:"Fresh-squeezed OJ, green juice and pressed blends made to order.",n4h:"Plants & flowers",n4p:"A real selection of plants and fresh flowers for home or a quick gift.",
+fav_h:"Customer favorites",fav_p:"The most-ordered items from our deli. Order at the counter, call ahead at (718) 849-9665, or get delivery.",fav_b:"Most ordered",
+full_h:"Full menu",full_p:"Prices as listed by the store. Juice prices at the counter.",
+mk_h:"Skip the supermarket run",mk_p:"Out of milk, need something for dinner, or grabbing drinks for later — it's probably on our shelves.",
+rw_lead:"Get a stamp every time you buy from the deli. Collect {G} stamps and get {R}.",rw1:"Join with your phone number — it's free",rw2:"Give your number at the counter when you order",rw3:"Hit {G} stamps and your next one's on us",
+tab_join:"Join",tab_check:"Check my stamps",lbl_name:"First name",lbl_phone:"Phone number",btn_join:"Join Fiesta Rewards",fine:"We only use your number to keep track of your stamps. No texts, no spam.",reward:"a free sandwich",
+m_phone:"Enter a 10-digit phone number.",m_name:"Enter your first name.",m_wait:"One sec…",m_live:"Rewards sign-up turns on when the site is live.",m_already:"You're already a member — {S} of {G} stamps.",m_in:"You're in! Give your number at the counter to get stamps.",m_none:"No account with that number yet — switch to Join.",m_ready:"You have {S} stamps — your reward is ready! Ask at the counter.",m_prog:"{S} of {G} stamps. {L} to go!",
+visit_h:"Find us on Lefferts",v1:"Parking validated for customers",v2:"Cash, cards, Apple Pay & contactless",v3:"Open every day until midnight",dir:"Directions",hours_h:"Hours",hours_note:"Holiday hours may vary — give us a call.",today:"today",midnight:"midnight",map_fb:"Map loads on the live site",
+cats:{breakfast:["Breakfast","Served on your choice of bread"],omelets:["Omelets",""],sandwiches:["New York Classic Sandwiches",""],paninis:["Panini Sandwiches","Pressed hot"],wraps:["Wraps",""],burgers:["Burgers",""],salads:["Salads",""],sides:["Sides",""],juice:["Fresh Juice","Made with fresh fruit & vegetables"]},
+aisles:[["Fresh fruit","Fruit for the week"],["Dairy & eggs","Milk, eggs, butter"],["Bread & bakery","Loaves, rolls, cookies"],["Pantry","Rice, pasta, canned goods"],["Cold drinks","Soda, juice, water"],["Beer","Ice cold, domestic & imported"],["Snacks","Chips, candy, sweets"],["Household","Paper, cleaning, basics"],["Plants & flowers","Fresh greenery by the door"]]},
+
+es:{nav_new:"Novedades",nav_menu:"Menú",nav_rewards:"Recompensas",nav_market:"Mercado",nav_visit:"Visítanos",call:"Llámanos",kick:"¡recién renovado!",
+h1:"Tu parada <i>fresca</i> en Kew Gardens para comida y lo de todos los días",hero_p:"Abierto desde temprano hasta la medianoche, con deli hecho al momento, jugos frescos, fruta, ensaladas, galletas, plantas y estantes llenos de comestibles — a unos pasos en Lefferts Blvd.",
+see_menu:"Ver el menú",order:"Pedir a domicilio",f1:"Abierto los 7 días hasta la medianoche",f2:"Estacionamiento validado",f3:"Apple Pay y pago sin contacto",f4:"5★ en DoorDash",
+new_h:"Lo nuevo en la tienda",new_p:"Le pusimos mucho trabajo al lugar — más productos en los estantes, un mostrador de deli completo y algunas cosas que no esperarías de tu tienda de la esquina.",
+n1h:"Mostrador de deli",n1p:"Sándwiches de desayuno, heroes y comida caliente hecha al momento.",n2h:"Ensaladas frescas",n2p:"Ensaladas para llevar, para un almuerzo más ligero.",n3h:"Barra de jugos frescos",n3p:"Jugo de naranja recién exprimido, jugo verde y mezclas hechas al momento.",n4h:"Plantas y flores",n4p:"Una buena selección de plantas y flores frescas para tu casa o para un regalo rápido.",
+fav_h:"Los favoritos de los clientes",fav_p:"Lo más pedido de nuestro deli. Pide en el mostrador, llama antes al (718) 849-9665 o pide a domicilio.",fav_b:"Lo más pedido",
+full_h:"Menú completo",full_p:"Precios según la tienda. Precios de jugos en el mostrador.",
+mk_h:"Ahórrate la vuelta al supermercado",mk_p:"¿Se acabó la leche, te falta algo para la cena o quieres bebidas para más tarde? Seguro lo tenemos.",
+rw_lead:"Gana un sello cada vez que compras en el deli. Junta {G} sellos y recibe {R}.",rw1:"Únete con tu número de teléfono — es gratis",rw2:"Da tu número en el mostrador cuando pidas",rw3:"Llega a {G} sellos y el siguiente va por nuestra cuenta",
+tab_join:"Unirme",tab_check:"Ver mis sellos",lbl_name:"Nombre",lbl_phone:"Número de teléfono",btn_join:"Unirme a Fiesta Rewards",fine:"Solo usamos tu número para llevar la cuenta de tus sellos. Sin mensajes ni spam.",reward:"un sándwich gratis",
+m_phone:"Escribe un número de teléfono de 10 dígitos.",m_name:"Escribe tu nombre.",m_wait:"Un momento…",m_live:"Las recompensas se activan cuando el sitio esté en línea.",m_already:"Ya eres miembro — {S} de {G} sellos.",m_in:"¡Listo! Da tu número en el mostrador para ganar sellos.",m_none:"No hay cuenta con ese número — cambia a Unirme.",m_ready:"Tienes {S} sellos — ¡tu recompensa está lista! Pídela en el mostrador.",m_prog:"{S} de {G} sellos. ¡Te faltan {L}!",
+visit_h:"Encuéntranos en Lefferts",v1:"Estacionamiento validado para clientes",v2:"Efectivo, tarjetas, Apple Pay y pago sin contacto",v3:"Abierto todos los días hasta la medianoche",dir:"Cómo llegar",hours_h:"Horario",hours_note:"El horario en días festivos puede variar — llámanos.",today:"hoy",midnight:"medianoche",map_fb:"El mapa aparece en el sitio publicado",
+cats:{breakfast:["Desayuno","En el pan que prefieras"],omelets:["Omelets",""],sandwiches:["Sándwiches clásicos de Nueva York",""],paninis:["Paninis","Prensados y calientes"],wraps:["Wraps",""],burgers:["Hamburguesas",""],salads:["Ensaladas",""],sides:["Acompañantes",""],juice:["Jugos frescos","Hechos con frutas y verduras frescas"]},
+aisles:[["Fruta fresca","Fruta para la semana"],["Lácteos y huevos","Leche, huevos, mantequilla"],["Pan y panadería","Pan, panecillos, galletas"],["Despensa","Arroz, pasta, enlatados"],["Bebidas frías","Refrescos, jugos, agua"],["Cerveza","Bien fría, nacional e importada"],["Snacks","Papitas, dulces, golosinas"],["Hogar","Papel, limpieza, lo básico"],["Plantas y flores","Plantas frescas en la entrada"]]},
+
+zh:{nav_new:"新品",nav_menu:"菜单",nav_rewards:"会员奖励",nav_market:"超市",nav_visit:"到店",call:"致电我们",kick:"全新升级！",
+h1:"Kew Gardens 的<i>新鲜</i>美食与日常好去处",hero_p:"从清晨营业到午夜：现做熟食、鲜榨果汁、水果、沙拉、饼干、绿植，以及种类齐全的日用杂货——就在 Lefferts Blvd，步行即达。",
+see_menu:"查看菜单",order:"外卖配送",f1:"每天营业至午夜",f2:"可验证停车",f3:"支持 Apple Pay 和感应支付",f4:"DoorDash 5★ 好评",
+new_h:"店内新变化",new_p:"我们用心翻新了店面——货架更丰富，熟食柜台全面开放，还有一些你意想不到的街角小店好物。",
+n1h:"熟食柜台",n1p:"早餐三明治、潜艇堡和热食，现点现做。",n2h:"新鲜沙拉",n2p:"即买即走的沙拉，午餐更清爽。",n3h:"鲜榨果汁吧",n3p:"现榨橙汁、绿色蔬果汁和各式鲜榨混合果汁。",n4h:"绿植与鲜花",n4p:"精选绿植和鲜花，装点家居或作为随手礼物。",
+fav_h:"顾客最爱",fav_p:"熟食柜台最受欢迎的餐点。可到柜台点餐、提前致电 (718) 849-9665，或叫外卖。",fav_b:"最受欢迎",
+full_h:"完整菜单",full_p:"价格以店内标价为准。果汁价格请询问柜台。",
+mk_h:"不用跑超市",mk_p:"牛奶喝完了、晚饭缺点什么，或想买点饮料备着？我们货架上多半都有。",
+rw_lead:"每次在熟食柜台消费可获得一枚印章。集满 {G} 枚即可获得{R}。",rw1:"用手机号码加入——完全免费",rw2:"点餐时在柜台报上您的号码",rw3:"集满 {G} 枚印章，下一份我们请客",
+tab_join:"加入",tab_check:"查看我的印章",lbl_name:"名字",lbl_phone:"手机号码",btn_join:"加入 Fiesta 会员奖励",fine:"您的号码仅用于记录印章。不发短信，不打扰。",reward:"免费三明治一份",
+m_phone:"请输入10位数电话号码。",m_name:"请输入您的名字。",m_wait:"请稍候…",m_live:"网站正式上线后即可使用会员奖励。",m_already:"您已是会员——已集 {S}/{G} 枚印章。",m_in:"加入成功！点餐时在柜台报上号码即可集章。",m_none:"该号码尚未注册——请切换到“加入”。",m_ready:"您已集满 {S} 枚印章——奖励可以领取了！请到柜台兑换。",m_prog:"已集 {S}/{G} 枚印章，还差 {L} 枚！",
+visit_h:"欢迎来 Lefferts 找我们",v1:"顾客可验证停车",v2:"现金、银行卡、Apple Pay 和感应支付",v3:"每天营业至午夜",dir:"导航",hours_h:"营业时间",hours_note:"节假日营业时间可能有所调整——欢迎来电确认。",today:"今天",midnight:"午夜",map_fb:"地图将在正式网站上显示",
+cats:{breakfast:["早餐","面包可选"],omelets:["煎蛋卷",""],sandwiches:["纽约经典三明治",""],paninis:["帕尼尼","热压现做"],wraps:["卷饼",""],burgers:["汉堡",""],salads:["沙拉",""],sides:["小食",""],juice:["鲜榨果汁","新鲜蔬果现榨"]},
+aisles:[["新鲜水果","一周所需水果"],["乳制品和鸡蛋","牛奶、鸡蛋、黄油"],["面包烘焙","面包、小圆面包、饼干"],["粮油干货","米、意面、罐头"],["冷饮","汽水、果汁、饮用水"],["啤酒","冰镇国产与进口啤酒"],["零食","薯片、糖果、甜点"],["家居用品","纸品、清洁用品、日用品"],["绿植与鲜花","门口的新鲜绿植"]]},
+
+bn:{nav_new:"নতুন কী",nav_menu:"মেনু",nav_rewards:"রিওয়ার্ডস",nav_market:"মার্কেট",nav_visit:"ঠিকানা",call:"কল করুন",kick:"নতুন করে সাজানো!",
+h1:"খাবার ও প্রতিদিনের প্রয়োজনে Kew Gardens-এর <i>তাজা</i> ঠিকানা",hero_p:"ভোর থেকে মাঝরাত পর্যন্ত খোলা — অর্ডার অনুযায়ী তৈরি ডেলি, তাজা জুস, ফল, সালাদ, কুকি, গাছ আর ভরপুর মুদি সামগ্রী — Lefferts Blvd-এ হাঁটা দূরত্বে।",
+see_menu:"মেনু দেখুন",order:"ডেলিভারি অর্ডার করুন",f1:"সপ্তাহে ৭ দিন মাঝরাত পর্যন্ত খোলা",f2:"পার্কিং ভ্যালিডেশন আছে",f3:"Apple Pay ও কন্টাক্টলেস পেমেন্ট",f4:"DoorDash-এ ৫★",
+new_h:"দোকানে নতুন যা আছে",new_p:"আমরা দোকানটি যত্ন করে নতুন করে সাজিয়েছি — তাকে আরও বেশি পণ্য, পুরোদমে চালু ডেলি কাউন্টার, আর এমন কিছু জিনিস যা পাড়ার দোকানে আশা করবেন না।",
+n1h:"ডেলি কাউন্টার",n1p:"ব্রেকফাস্ট স্যান্ডউইচ, হিরো আর গরম খাবার — অর্ডার অনুযায়ী তৈরি।",n2h:"তাজা সালাদ",n2p:"হালকা লাঞ্চের জন্য রেডি সালাদ।",n3h:"তাজা জুস বার",n3p:"সদ্য নিংড়ানো কমলার রস, গ্রিন জুস আর নানা মিশ্রণ — অর্ডার অনুযায়ী তৈরি।",n4h:"গাছ ও ফুল",n4p:"বাড়ির জন্য বা ছোট উপহারের জন্য গাছ ও তাজা ফুলের ভালো সংগ্রহ।",
+fav_h:"ক্রেতাদের প্রিয়",fav_p:"আমাদের ডেলির সবচেয়ে বেশি অর্ডার করা খাবার। কাউন্টারে অর্ডার করুন, আগে থেকে (718) 849-9665 নম্বরে কল করুন, বা ডেলিভারি নিন।",fav_b:"সবচেয়ে জনপ্রিয়",
+full_h:"পুরো মেনু",full_p:"দাম দোকানের তালিকা অনুযায়ী। জুসের দাম কাউন্টারে জেনে নিন।",
+mk_h:"সুপারমার্কেটে যাওয়ার দরকার নেই",mk_p:"দুধ শেষ, রাতের রান্নার কিছু লাগবে, বা পরে খাওয়ার জন্য পানীয়? সম্ভবত আমাদের তাকেই আছে।",
+rw_lead:"ডেলি থেকে প্রতিবার কেনাকাটায় একটি স্ট্যাম্প পান। {G}টি স্ট্যাম্প জমালেই পাবেন {R}।",rw1:"ফোন নম্বর দিয়ে যোগ দিন — একদম ফ্রি",rw2:"অর্ডারের সময় কাউন্টারে আপনার নম্বর বলুন",rw3:"{G}টি স্ট্যাম্প হলে পরেরটি আমাদের পক্ষ থেকে",
+tab_join:"যোগ দিন",tab_check:"আমার স্ট্যাম্প দেখুন",lbl_name:"নাম",lbl_phone:"ফোন নম্বর",btn_join:"Fiesta রিওয়ার্ডসে যোগ দিন",fine:"আপনার নম্বর শুধু স্ট্যাম্পের হিসাব রাখতে ব্যবহার হয়। কোনো মেসেজ বা স্প্যাম নয়।",reward:"একটি ফ্রি স্যান্ডউইচ",
+m_phone:"১০ সংখ্যার ফোন নম্বর লিখুন।",m_name:"আপনার নাম লিখুন।",m_wait:"একটু অপেক্ষা করুন…",m_live:"সাইট লাইভ হলে রিওয়ার্ডস চালু হবে।",m_already:"আপনি আগেই সদস্য — {G}টির মধ্যে {S}টি স্ট্যাম্প।",m_in:"যোগ দেওয়া হয়েছে! স্ট্যাম্প পেতে কাউন্টারে আপনার নম্বর বলুন।",m_none:"এই নম্বরে কোনো অ্যাকাউন্ট নেই — “যোগ দিন” বেছে নিন।",m_ready:"আপনার {S}টি স্ট্যাম্প হয়েছে — রিওয়ার্ড প্রস্তুত! কাউন্টারে বলুন।",m_prog:"{G}টির মধ্যে {S}টি স্ট্যাম্প। আর {L}টি বাকি!",
+visit_h:"Lefferts-এ আমাদের খুঁজে নিন",v1:"ক্রেতাদের জন্য পার্কিং ভ্যালিডেশন",v2:"নগদ, কার্ড, Apple Pay ও কন্টাক্টলেস",v3:"প্রতিদিন মাঝরাত পর্যন্ত খোলা",dir:"দিকনির্দেশনা",hours_h:"খোলার সময়",hours_note:"ছুটির দিনে সময় বদলাতে পারে — কল করে জেনে নিন।",today:"আজ",midnight:"মাঝরাত",map_fb:"লাইভ সাইটে ম্যাপ দেখা যাবে",
+cats:{breakfast:["নাস্তা","আপনার পছন্দের রুটিতে"],omelets:["অমলেট",""],sandwiches:["নিউ ইয়র্ক ক্লাসিক স্যান্ডউইচ",""],paninis:["পানিনি","গরম চেপে সেঁকা"],wraps:["র‍্যাপ",""],burgers:["বার্গার",""],salads:["সালাদ",""],sides:["সাইড",""],juice:["তাজা জুস","তাজা ফল ও সবজি দিয়ে তৈরি"]},
+aisles:[["তাজা ফল","সপ্তাহের জন্য ফল"],["দুধজাত ও ডিম","দুধ, ডিম, মাখন"],["রুটি ও বেকারি","পাউরুটি, রোল, কুকি"],["মুদি","চাল, পাস্তা, টিনজাত খাবার"],["ঠান্ডা পানীয়","সোডা, জুস, পানি"],["বিয়ার","ঠান্ডা, দেশি ও বিদেশি"],["স্ন্যাকস","চিপস, ক্যান্ডি, মিষ্টি"],["গৃহস্থালি","কাগজ, পরিষ্কারের জিনিস, দরকারি সামগ্রী"],["গাছ ও ফুল","দরজার পাশে তাজা গাছ"]]},
+
+ko:{nav_new:"새 소식",nav_menu:"메뉴",nav_rewards:"리워드",nav_market:"마켓",nav_visit:"오시는 길",call:"전화하기",kick:"새롭게 단장했어요!",
+h1:"Kew Gardens의 <i>신선한</i> 먹거리와 생활용품 가게",hero_p:"이른 아침부터 자정까지. 주문 즉시 만드는 델리, 생과일 주스, 과일, 샐러드, 쿠키, 식물, 그리고 가득 찬 식료품 진열대까지 — Lefferts Blvd에서 걸어서 금방이에요.",
+see_menu:"메뉴 보기",order:"배달 주문",f1:"연중무휴 자정까지 영업",f2:"주차 인증 가능",f3:"Apple Pay·비접촉 결제",f4:"DoorDash 별점 5★",
+new_h:"매장의 새로운 모습",new_p:"매장을 정성껏 새로 꾸몄어요. 진열대는 더 풍성해지고, 델리 카운터도 제대로 갖췄고, 동네 가게에서 기대하지 못한 것들도 준비했어요.",
+n1h:"델리 카운터",n1p:"아침 샌드위치, 히어로 샌드위치, 따뜻한 음식을 주문 즉시 만들어 드려요.",n2h:"신선한 샐러드",n2p:"가볍게 즐기는 점심을 위한 테이크아웃 샐러드.",n3h:"생과일 주스 바",n3p:"갓 짜낸 오렌지 주스, 그린 주스, 착즙 블렌드를 주문 즉시 만들어요.",n4h:"식물과 꽃",n4p:"집을 꾸미거나 간단한 선물로 좋은 식물과 생화를 다양하게 준비했어요.",
+fav_h:"손님들이 좋아하는 메뉴",fav_p:"델리에서 가장 많이 주문하는 메뉴예요. 카운터에서 주문하거나, (718) 849-9665로 미리 전화하거나, 배달로 받아보세요.",fav_b:"인기 메뉴",
+full_h:"전체 메뉴",full_p:"가격은 매장 기준입니다. 주스 가격은 카운터에 문의하세요.",
+mk_h:"마트까지 갈 필요 없어요",mk_p:"우유가 떨어졌거나, 저녁 재료가 부족하거나, 마실 거리가 필요할 때 — 아마 저희 진열대에 있을 거예요.",
+rw_lead:"델리에서 구매할 때마다 스탬프를 드려요. 스탬프 {G}개를 모으면 {R} 혜택을 드려요.",rw1:"전화번호로 가입하세요 — 무료예요",rw2:"주문할 때 카운터에서 번호를 알려주세요",rw3:"스탬프 {G}개를 모으면 다음 한 개는 저희가 쏩니다",
+tab_join:"가입하기",tab_check:"내 스탬프 확인",lbl_name:"이름",lbl_phone:"전화번호",btn_join:"Fiesta 리워드 가입",fine:"전화번호는 스탬프 관리에만 사용해요. 문자나 스팸은 보내지 않아요.",reward:"샌드위치 1개 무료",
+m_phone:"10자리 전화번호를 입력하세요.",m_name:"이름을 입력하세요.",m_wait:"잠시만요…",m_live:"사이트가 정식 오픈되면 리워드를 이용할 수 있어요.",m_already:"이미 회원이에요 — 스탬프 {S}/{G}개.",m_in:"가입 완료! 카운터에서 번호를 알려주시면 스탬프를 드려요.",m_none:"이 번호로 가입된 계정이 없어요 — ‘가입하기’를 눌러주세요.",m_ready:"스탬프 {S}개 — 리워드를 받을 수 있어요! 카운터에 말씀해 주세요.",m_prog:"스탬프 {S}/{G}개. {L}개 남았어요!",
+visit_h:"Lefferts에서 만나요",v1:"고객 주차 인증 가능",v2:"현금, 카드, Apple Pay, 비접촉 결제",v3:"매일 자정까지 영업",dir:"길찾기",hours_h:"영업시간",hours_note:"공휴일 영업시간은 달라질 수 있어요 — 전화로 확인해 주세요.",today:"오늘",midnight:"자정",map_fb:"지도는 실제 사이트에서 표시돼요",
+cats:{breakfast:["아침 식사","원하는 빵으로"],omelets:["오믈렛",""],sandwiches:["뉴욕 클래식 샌드위치",""],paninis:["파니니","따뜻하게 눌러 구워요"],wraps:["랩",""],burgers:["버거",""],salads:["샐러드",""],sides:["사이드",""],juice:["생과일 주스","신선한 과일과 채소로"]},
+aisles:[["신선한 과일","일주일 먹을 과일"],["유제품·달걀","우유, 달걀, 버터"],["빵·베이커리","식빵, 롤빵, 쿠키"],["식료품","쌀, 파스타, 통조림"],["음료","탄산음료, 주스, 생수"],["맥주","시원한 미국산·수입 맥주"],["과자","감자칩, 사탕, 간식"],["생활용품","종이 제품, 세제, 생필품"],["식물과 꽃","입구의 싱싱한 식물"]]},
+
+ru:{nav_new:"Новинки",nav_menu:"Меню",nav_rewards:"Бонусы",nav_market:"Магазин",nav_visit:"Как добраться",call:"Позвонить",kick:"после обновления!",
+h1:"<i>Свежая</i> остановка в Kew Gardens: еда и всё на каждый день",hero_p:"Работаем с раннего утра до полуночи: деликатесы на заказ, свежевыжатые соки, фрукты, салаты, печенье, растения и полные полки продуктов — в двух шагах на Lefferts Blvd.",
+see_menu:"Смотреть меню",order:"Заказать доставку",f1:"Без выходных до полуночи",f2:"Валидация парковки",f3:"Apple Pay и бесконтактная оплата",f4:"5★ в DoorDash",
+new_h:"Что нового в магазине",new_p:"Мы серьёзно обновили магазин: больше товаров на полках, полноценный прилавок деликатесов и кое-что, чего не ждёшь от магазина у дома.",
+n1h:"Прилавок деликатесов",n1p:"Сэндвичи на завтрак, хиро и горячая еда — готовим при вас.",n2h:"Свежие салаты",n2p:"Салаты с собой для лёгкого обеда.",n3h:"Бар свежих соков",n3p:"Свежевыжатый апельсиновый сок, зелёный сок и смеси — готовим при вас.",n4h:"Растения и цветы",n4p:"Хороший выбор растений и свежих цветов для дома или в подарок.",
+fav_h:"Любимое у покупателей",fav_p:"Самые популярные позиции нашего прилавка. Заказывайте у прилавка, звоните заранее по (718) 849-9665 или оформляйте доставку.",fav_b:"Чаще всего заказывают",
+full_h:"Полное меню",full_p:"Цены указаны магазином. Цены на соки — у прилавка.",
+mk_h:"Не нужно идти в супермаркет",mk_p:"Закончилось молоко, не хватает чего-то к ужину или нужны напитки? Скорее всего, это есть у нас на полках.",
+rw_lead:"Получайте штамп за каждую покупку в отделе деликатесов. Соберите {G} штампов и получите {R}.",rw1:"Присоединяйтесь по номеру телефона — это бесплатно",rw2:"Назовите номер у прилавка при заказе",rw3:"Соберите {G} штампов — следующий за наш счёт",
+tab_join:"Вступить",tab_check:"Мои штампы",lbl_name:"Имя",lbl_phone:"Номер телефона",btn_join:"Вступить в Fiesta Rewards",fine:"Ваш номер нужен только для учёта штампов. Никаких SMS и спама.",reward:"бесплатный сэндвич",
+m_phone:"Введите 10-значный номер телефона.",m_name:"Введите ваше имя.",m_wait:"Секунду…",m_live:"Бонусная программа заработает, когда сайт будет запущен.",m_already:"Вы уже участник — {S} из {G} штампов.",m_in:"Готово! Называйте номер у прилавка, чтобы получать штампы.",m_none:"Аккаунта с этим номером нет — выберите «Вступить».",m_ready:"У вас {S} штампов — награда готова! Скажите у прилавка.",m_prog:"{S} из {G} штампов. Осталось {L}!",
+visit_h:"Мы на Lefferts",v1:"Валидация парковки для покупателей",v2:"Наличные, карты, Apple Pay и бесконтактная оплата",v3:"Каждый день до полуночи",dir:"Маршрут",hours_h:"Часы работы",hours_note:"В праздники часы могут меняться — позвоните нам.",today:"сегодня",midnight:"полночь",map_fb:"Карта появится на опубликованном сайте",
+cats:{breakfast:["Завтрак","На хлебе по вашему выбору"],omelets:["Омлеты",""],sandwiches:["Классические нью-йоркские сэндвичи",""],paninis:["Панини","Горячие, с пресса"],wraps:["Роллы-врапы",""],burgers:["Бургеры",""],salads:["Салаты",""],sides:["Закуски и гарниры",""],juice:["Свежие соки","Из свежих фруктов и овощей"]},
+aisles:[["Свежие фрукты","Фрукты на неделю"],["Молочное и яйца","Молоко, яйца, масло"],["Хлеб и выпечка","Хлеб, булочки, печенье"],["Бакалея","Рис, макароны, консервы"],["Холодные напитки","Газировка, соки, вода"],["Пиво","Холодное, американское и импортное"],["Снеки","Чипсы, конфеты, сладости"],["Для дома","Бумага, бытовая химия, всё нужное"],["Растения и цветы","Свежая зелень у входа"]]}
+};
+
+/* ---------- menu: item names stay as on the store's board; descriptions translated ---------- */
+const M=[
+["breakfast",[["Egg & Cheese","4.99"],["Bacon, Egg & Cheese","7.49"],["Ham, Egg & Cheese","7.49"],["Turkey or Turkey Bacon, Egg & Cheese","8.99"],["Pastrami, Egg & Cheese","9.99"],["Chorizo, Egg & Cheese","9.99"],["Cream Cheese","4.49"],["Cream Cheese & Bacon","7.99"],["Eggs","4.49"]]],
+["omelets",[["Cheese Omelet","6.99"],["Spanish Omelet","8.99"],["Greek Omelet","8.99"],["Meat Omelet","9.99"],["Western Omelet","9.99"],["Italian Omelet","9.99"]]],
+["sandwiches",[["Customer Special","8.99+"],["Chop Cheese","9.99"],["Philly Cheese Steak","9.99"],["South of the Border","9.99"],["Sweet Thing","9.99"],["Santa Fe","9.99"],["American",""],["Grilled Chicken / Chicken Cutlet","10.99"],["Mexican Chorizo","10.99"],["East Coast","11.99"]]],
+["paninis",[["Zurich","11.99"],["St. Petersburg","12.49"],["Kiev","12.99"],["Reuben","12.99"]]],
+["wraps",[["Chicken Caesar","10.99"],["Italian Chicken","10.99"],["Tuna Lettuce","10.99"],["Chicken Club",""]]],
+["burgers",[["Hamburger","9.49"],["Deluxe Burger","12.49"],["Chicken Burger",""]]],
+["salads",[["Garden Salad","10.99"],["Greek Salad","11.99"],["Chicken Caesar Salad","11.99"],["Chef's Salad",""]]],
+["sides",[["Hash Browns","5.49"],["French Fries","6.49"],["Cheese Fries","7.49"],["Mozzarella Sticks (6)","8.99"]]],
+["juice",[["Fresh-Squeezed Orange Juice",""],["Green Juice",""],["Hang Over",""],["Energy Booster",""],["Cold Buster",""],["Liver Cleansing",""],["Diabetes Helper",""],["Hypertension",""]]]];
+
+const D={
+en:{breakfast:["Choice of eggs with two slices of any cheese","Fluffy scrambled eggs with bacon & cheese","Boiled ham with your choice of egg style and cheese","Two eggs your way with any type of cheese","Hot pastrami with eggs your way and choice of cheese","Mexican chorizo with jalapeño, eggs your way and choice of cheese","Creamy cream cheese on your choice of bread","Cream cheese with crispy bacon","Choice of eggs, cooked with oil or butter"],
+omelets:["Any two cheeses","Peppers, onions & tomato","Onions, black olives & feta","Ham, choice of turkey & choice of cheese","Peppers, onions, tomato, ham & cheese","Peppers, tomato, mozzarella & salami"],
+sandwiches:["Your choice of meat with lettuce, tomato, cheese & mayo","Ground beef, melted American cheese, onions & peppers","Steak, loaded American cheese, peppers & onions","Chipotle chicken, lettuce, tomato, Colby pepper jack & mayo","Maple honey turkey, lettuce, tomato & Muenster","Sausalito turkey, lettuce, tomato & jalapeño pepper jack","Boiled ham, lettuce, tomato, American cheese & mayo","Classic grilled chicken or crispy breaded cutlet with lettuce","Chorizo cooked with onions & peppers, lettuce, tomato & cheese","Roast beef, lettuce, tomato & cheddar with horseradish"],
+paninis:["Grilled chicken loaded with white American cheese","Roast beef loaded with pepper jack cheese","Breaded chicken, bacon, Muenster & romaine","Hot pastrami, sauerkraut, Swiss & Thousand Island"],
+wraps:["Grilled chicken, romaine, Caesar dressing & parmesan","Grilled chicken, mozzarella, tomato & pesto","Tuna wrapped in layers of fresh lettuce with tomato & mayo","Crispy breaded chicken, bacon, lettuce, tomato, cheese & mayo"],
+burgers:["Flame-grilled Angus beef patty with cheese, lettuce, tomato & onion","Flame-grilled Angus beef burger with cheese, lettuce, tomato & onion","Breaded chicken breast with cheese, lettuce, tomato, onion & pickle"],
+salads:["Mixed greens, cucumbers, tomatoes, mushrooms & croutons","Cherry tomatoes, onions, cucumbers, feta & green peppers","Grilled chicken breast, romaine hearts & croutons","Mixed greens, ham, turkey, American & cheddar, tomatoes, hard-boiled egg"],
+sides:["Two crispy potato patties","Crispy long-cut fries","Fries loaded with cheddar cheese","Seasoned breadcrumbs, served with marinara"],
+juice:["Fresh oranges, no added preservatives","Celery, kale, spinach, cucumber, a hint of lime & green apple","Apple, lemon, beet, ginger & carrot","Orange, apple, celery & carrot","Cucumber, spinach & carrot","Celery & carrot","Celery, beets & carrot","Spinach, carrot & pineapple"]},
+es:{breakfast:["Huevos a tu gusto con dos rebanadas de cualquier queso","Huevos revueltos esponjosos con tocino y queso","Jamón cocido con huevos a tu gusto y queso","Dos huevos a tu gusto con el queso que prefieras","Pastrami caliente con huevos a tu gusto y queso a elección","Chorizo mexicano con jalapeño, huevos a tu gusto y queso a elección","Queso crema en el pan que prefieras","Queso crema con tocino crujiente","Huevos a tu gusto, cocinados con aceite o mantequilla"],
+omelets:["Dos quesos a elección","Pimientos, cebolla y tomate","Cebolla, aceitunas negras y queso feta","Jamón, pavo a elección y queso a elección","Pimientos, cebolla, tomate, jamón y queso","Pimientos, tomate, mozzarella y salami"],
+sandwiches:["Carne a elección con lechuga, tomate, queso y mayonesa","Carne molida, queso americano derretido, cebolla y pimientos","Bistec, mucho queso americano, pimientos y cebolla","Pollo chipotle, lechuga, tomate, queso Colby pepper jack y mayonesa","Pavo con miel de maple, lechuga, tomate y queso Muenster","Pavo Sausalito, lechuga, tomate y queso pepper jack con jalapeño","Jamón cocido, lechuga, tomate, queso americano y mayonesa","Pollo a la parrilla clásico o milanesa de pollo empanizada con lechuga","Chorizo cocinado con cebolla y pimientos, lechuga, tomate y queso","Rosbif, lechuga, tomate y queso cheddar con rábano picante"],
+paninis:["Pollo a la parrilla con mucho queso americano blanco","Rosbif con mucho queso pepper jack","Pollo empanizado, tocino, queso Muenster y lechuga romana","Pastrami caliente, chucrut, queso suizo y aderezo Thousand Island"],
+wraps:["Pollo a la parrilla, lechuga romana, aderezo César y parmesano","Pollo a la parrilla, mozzarella, tomate y pesto","Atún envuelto en capas de lechuga fresca con tomate y mayonesa","Pollo empanizado crujiente, tocino, lechuga, tomate, queso y mayonesa"],
+burgers:["Carne de res Angus a la parrilla con queso, lechuga, tomate y cebolla","Hamburguesa de res Angus a la parrilla con queso, lechuga, tomate y cebolla","Pechuga de pollo empanizada con queso, lechuga, tomate, cebolla y pepinillo"],
+salads:["Mezcla de lechugas, pepino, tomate, champiñones y crutones","Tomates cherry, cebolla, pepino, queso feta y pimiento verde","Pechuga de pollo a la parrilla, corazones de lechuga romana y crutones","Mezcla de lechugas, jamón, pavo, queso americano y cheddar, tomate y huevo duro"],
+sides:["Dos tortitas de papa crujientes","Papas fritas largas y crujientes","Papas fritas con queso cheddar","Empanizados y sazonados, con salsa marinara"],
+juice:["Naranjas frescas, sin conservantes añadidos","Apio, kale, espinaca, pepino, un toque de limón y manzana verde","Manzana, limón, betabel, jengibre y zanahoria","Naranja, manzana, apio y zanahoria","Pepino, espinaca y zanahoria","Apio y zanahoria","Apio, betabel y zanahoria","Espinaca, zanahoria y piña"]},
+zh:{breakfast:["鸡蛋做法任选，配两片任选芝士","松软炒蛋配培根和芝士","水煮火腿，鸡蛋做法和芝士任选","两个鸡蛋做法任选，配任意芝士","热熏牛肉，鸡蛋做法和芝士任选","墨西哥辣香肠配墨西哥辣椒，鸡蛋做法和芝士任选","浓滑奶油奶酪，面包任选","奶油奶酪配酥脆培根","鸡蛋做法任选，用油或黄油烹制"],
+omelets:["任选两种芝士","甜椒、洋葱和番茄","洋葱、黑橄榄和菲达芝士","火腿、任选火鸡肉和任选芝士","甜椒、洋葱、番茄、火腿和芝士","甜椒、番茄、马苏里拉芝士和萨拉米"],
+sandwiches:["肉类任选，配生菜、番茄、芝士和蛋黄酱","牛肉末、融化美式芝士、洋葱和甜椒","牛排、大量美式芝士、甜椒和洋葱","烟熏辣椒鸡肉、生菜、番茄、科尔比胡椒杰克芝士和蛋黄酱","枫糖蜂蜜火鸡肉、生菜、番茄和明斯特芝士","Sausalito 火鸡肉、生菜、番茄和墨西哥辣椒胡椒杰克芝士","水煮火腿、生菜、番茄、美式芝士和蛋黄酱","经典烤鸡肉或酥脆炸鸡排，配生菜","墨西哥辣香肠与洋葱甜椒同炒，配生菜、番茄和芝士","烤牛肉、生菜、番茄和切达芝士，配辣根酱"],
+paninis:["烤鸡肉配大量白色美式芝士","烤牛肉配大量胡椒杰克芝士","炸鸡排、培根、明斯特芝士和罗马生菜","热熏牛肉、德国酸菜、瑞士芝士和千岛酱"],
+wraps:["烤鸡肉、罗马生菜、凯撒酱和帕玛森芝士","烤鸡肉、马苏里拉芝士、番茄和青酱","金枪鱼用多层新鲜生菜包裹，配番茄和蛋黄酱","酥脆炸鸡、培根、生菜、番茄、芝士和蛋黄酱"],
+burgers:["炭烤安格斯牛肉饼，配芝士、生菜、番茄和洋葱","炭烤安格斯牛肉汉堡，配芝士、生菜、番茄和洋葱","炸鸡胸肉配芝士、生菜、番茄、洋葱和酸黄瓜"],
+salads:["混合生菜、黄瓜、番茄、蘑菇和面包丁","樱桃番茄、洋葱、黄瓜、菲达芝士和青椒","烤鸡胸肉、罗马生菜心和面包丁","混合生菜、火腿、火鸡肉、美式和切达芝士、番茄、水煮蛋"],
+sides:["两块酥脆薯饼","酥脆长条薯条","淋满切达芝士的薯条","调味面包糠外皮，配意式番茄酱"],
+juice:["新鲜橙子，不添加防腐剂","芹菜、羽衣甘蓝、菠菜、黄瓜，少许青柠和青苹果","苹果、柠檬、甜菜根、生姜和胡萝卜","橙子、苹果、芹菜和胡萝卜","黄瓜、菠菜和胡萝卜","芹菜和胡萝卜","芹菜、甜菜根和胡萝卜","菠菜、胡萝卜和菠萝"]},
+bn:{breakfast:["পছন্দমতো ডিম, সাথে যেকোনো চিজের দুই স্লাইস","নরম স্ক্র্যাম্বলড ডিম, বেকন ও চিজ","সেদ্ধ হ্যাম, পছন্দমতো ডিম ও চিজ","পছন্দমতো দুটি ডিম, যেকোনো চিজ","গরম পাস্ট্রামি, পছন্দমতো ডিম ও চিজ","হালাপেনোসহ মেক্সিকান চোরিজো, পছন্দমতো ডিম ও চিজ","পছন্দের রুটিতে মোলায়েম ক্রিম চিজ","ক্রিম চিজ ও মচমচে বেকন","পছন্দমতো ডিম, তেল বা মাখনে রান্না"],
+omelets:["পছন্দের যেকোনো দুটি চিজ","ক্যাপসিকাম, পেঁয়াজ ও টমেটো","পেঁয়াজ, কালো জলপাই ও ফেটা চিজ","হ্যাম, পছন্দের টার্কি ও চিজ","ক্যাপসিকাম, পেঁয়াজ, টমেটো, হ্যাম ও চিজ","ক্যাপসিকাম, টমেটো, মোজারেলা ও সালামি"],
+sandwiches:["পছন্দের মাংস, সাথে লেটুস, টমেটো, চিজ ও মেয়োনিজ","গরুর কিমা, গলানো আমেরিকান চিজ, পেঁয়াজ ও ক্যাপসিকাম","স্টেক, প্রচুর আমেরিকান চিজ, ক্যাপসিকাম ও পেঁয়াজ","চিপোটলে চিকেন, লেটুস, টমেটো, কোলবি পেপার জ্যাক চিজ ও মেয়োনিজ","ম্যাপল হানি টার্কি, লেটুস, টমেটো ও মুনস্টার চিজ","সসালিটো টার্কি, লেটুস, টমেটো ও হালাপেনো পেপার জ্যাক চিজ","সেদ্ধ হ্যাম, লেটুস, টমেটো, আমেরিকান চিজ ও মেয়োনিজ","ক্লাসিক গ্রিলড চিকেন বা মচমচে চিকেন কাটলেট, সাথে লেটুস","পেঁয়াজ ও ক্যাপসিকামে রান্না চোরিজো, লেটুস, টমেটো ও চিজ","রোস্ট বিফ, লেটুস, টমেটো ও চেডার চিজ, হর্সর‍্যাডিশসহ"],
+paninis:["প্রচুর হোয়াইট আমেরিকান চিজসহ গ্রিলড চিকেন","প্রচুর পেপার জ্যাক চিজসহ রোস্ট বিফ","ব্রেডেড চিকেন, বেকন, মুনস্টার চিজ ও রোমেইন লেটুস","গরম পাস্ট্রামি, সাওয়ারক্রাউট, সুইস চিজ ও থাউজ্যান্ড আইল্যান্ড"],
+wraps:["গ্রিলড চিকেন, রোমেইন লেটুস, সিজার ড্রেসিং ও পারমেজান","গ্রিলড চিকেন, মোজারেলা, টমেটো ও পেস্তো","তাজা লেটুস পাতায় মোড়ানো টুনা, টমেটো ও মেয়োনিজ","মচমচে ব্রেডেড চিকেন, বেকন, লেটুস, টমেটো, চিজ ও মেয়োনিজ"],
+burgers:["আগুনে গ্রিল করা অ্যাঙ্গাস বিফ প্যাটি, চিজ, লেটুস, টমেটো ও পেঁয়াজ","আগুনে গ্রিল করা অ্যাঙ্গাস বিফ বার্গার, চিজ, লেটুস, টমেটো ও পেঁয়াজ","ব্রেডেড চিকেন ব্রেস্ট, চিজ, লেটুস, টমেটো, পেঁয়াজ ও আচার"],
+salads:["মিশ্র সবুজ পাতা, শসা, টমেটো, মাশরুম ও ক্রুটন","চেরি টমেটো, পেঁয়াজ, শসা, ফেটা চিজ ও সবুজ ক্যাপসিকাম","গ্রিলড চিকেন ব্রেস্ট, রোমেইন লেটুস ও ক্রুটন","মিশ্র সবুজ পাতা, হ্যাম, টার্কি, আমেরিকান ও চেডার চিজ, টমেটো, সেদ্ধ ডিম"],
+sides:["দুটি মচমচে আলুর প্যাটি","মচমচে লম্বা ফ্রেঞ্চ ফ্রাই","চেডার চিজে ভরা ফ্রাই","মসলাদার ব্রেডক্রাম্বে মোড়ানো, মারিনারা সসসহ"],
+juice:["তাজা কমলা, কোনো প্রিজারভেটিভ নেই","সেলারি, কেল, পালং শাক, শসা, একটু লেবু ও সবুজ আপেল","আপেল, লেবু, বিট, আদা ও গাজর","কমলা, আপেল, সেলারি ও গাজর","শসা, পালং শাক ও গাজর","সেলারি ও গাজর","সেলারি, বিট ও গাজর","পালং শাক, গাজর ও আনারস"]},
+ko:{breakfast:["원하는 방식의 달걀과 치즈 두 장","폭신한 스크램블 에그, 베이컨, 치즈","삶은 햄, 원하는 달걀 조리법과 치즈","원하는 방식의 달걀 두 개와 원하는 치즈","따뜻한 파스트라미, 원하는 달걀 조리법과 치즈","할라피뇨를 넣은 멕시칸 초리소, 원하는 달걀 조리법과 치즈","원하는 빵에 부드러운 크림치즈","크림치즈와 바삭한 베이컨","원하는 방식의 달걀, 기름 또는 버터로 조리"],
+omelets:["원하는 치즈 두 가지","피망, 양파, 토마토","양파, 블랙 올리브, 페타 치즈","햄, 원하는 칠면조 고기와 치즈","피망, 양파, 토마토, 햄, 치즈","피망, 토마토, 모차렐라, 살라미"],
+sandwiches:["원하는 고기에 양상추, 토마토, 치즈, 마요네즈","다진 소고기, 녹인 아메리칸 치즈, 양파, 피망","스테이크, 듬뿍 올린 아메리칸 치즈, 피망, 양파","치폴레 치킨, 양상추, 토마토, 콜비 페퍼잭 치즈, 마요네즈","메이플 허니 칠면조, 양상추, 토마토, 먼스터 치즈","사우살리토 칠면조, 양상추, 토마토, 할라피뇨 페퍼잭 치즈","삶은 햄, 양상추, 토마토, 아메리칸 치즈, 마요네즈","클래식 그릴 치킨 또는 바삭한 치킨 커틀릿과 양상추","양파·피망과 함께 볶은 초리소, 양상추, 토마토, 치즈","로스트비프, 양상추, 토마토, 체다 치즈와 홀스래디시"],
+paninis:["화이트 아메리칸 치즈를 듬뿍 올린 그릴 치킨","페퍼잭 치즈를 듬뿍 올린 로스트비프","치킨 커틀릿, 베이컨, 먼스터 치즈, 로메인","따뜻한 파스트라미, 사워크라우트, 스위스 치즈, 사우전드 아일랜드"],
+wraps:["그릴 치킨, 로메인, 시저 드레싱, 파마산","그릴 치킨, 모차렐라, 토마토, 페스토","신선한 양상추 여러 겹으로 감싼 참치, 토마토, 마요네즈","바삭한 치킨, 베이컨, 양상추, 토마토, 치즈, 마요네즈"],
+burgers:["직화로 구운 앵거스 소고기 패티, 치즈, 양상추, 토마토, 양파","직화로 구운 앵거스 소고기 버거, 치즈, 양상추, 토마토, 양파","치킨 커틀릿, 치즈, 양상추, 토마토, 양파, 피클"],
+salads:["믹스 그린, 오이, 토마토, 버섯, 크루통","방울토마토, 양파, 오이, 페타 치즈, 청피망","그릴 치킨 가슴살, 로메인 하트, 크루통","믹스 그린, 햄, 칠면조, 아메리칸·체다 치즈, 토마토, 삶은 달걀"],
+sides:["바삭한 해시브라운 2개","바삭한 롱컷 감자튀김","체다 치즈를 듬뿍 올린 감자튀김","양념 빵가루 튀김, 마리나라 소스 곁들임"],
+juice:["신선한 오렌지, 방부제 무첨가","셀러리, 케일, 시금치, 오이, 약간의 라임과 청사과","사과, 레몬, 비트, 생강, 당근","오렌지, 사과, 셀러리, 당근","오이, 시금치, 당근","셀러리, 당근","셀러리, 비트, 당근","시금치, 당근, 파인애플"]},
+ru:{breakfast:["Яйца на выбор и два ломтика любого сыра","Пышная яичница-болтунья с беконом и сыром","Варёная ветчина, яйца и сыр на выбор","Два яйца на ваш вкус и любой сыр","Горячая пастрома, яйца и сыр на выбор","Мексиканское чоризо с халапеньо, яйца и сыр на выбор","Нежный сливочный сыр на хлебе по выбору","Сливочный сыр и хрустящий бекон","Яйца на выбор, на растительном или сливочном масле"],
+omelets:["Два сыра на выбор","Перец, лук и помидор","Лук, чёрные оливки и фета","Ветчина, индейка и сыр на выбор","Перец, лук, помидор, ветчина и сыр","Перец, помидор, моцарелла и салями"],
+sandwiches:["Мясо на выбор с салатом, помидором, сыром и майонезом","Говяжий фарш, плавленый американский сыр, лук и перец","Стейк, много американского сыра, перец и лук","Курица чипотле, салат, помидор, сыр колби пеппер джек и майонез","Индейка с кленовым мёдом, салат, помидор и сыр мюнстер","Индейка «Сосалито», салат, помидор и сыр пеппер джек с халапеньо","Варёная ветчина, салат, помидор, американский сыр и майонез","Классическая курица-гриль или хрустящая куриная котлета в панировке с салатом","Чоризо с луком и перцем, салат, помидор и сыр","Ростбиф, салат, помидор и чеддер с хреном"],
+paninis:["Курица-гриль с большим количеством белого американского сыра","Ростбиф с большим количеством сыра пеппер джек","Курица в панировке, бекон, мюнстер и салат романо","Горячая пастрома, квашеная капуста, швейцарский сыр и соус «Тысяча островов»"],
+wraps:["Курица-гриль, салат романо, соус «Цезарь» и пармезан","Курица-гриль, моцарелла, помидор и песто","Тунец в нескольких слоях свежего салата с помидором и майонезом","Хрустящая курица в панировке, бекон, салат, помидор, сыр и майонез"],
+burgers:["Котлета из говядины ангус на огне с сыром, салатом, помидором и луком","Бургер из говядины ангус на огне с сыром, салатом, помидором и луком","Куриная грудка в панировке с сыром, салатом, помидором, луком и огурцом"],
+salads:["Микс салатов, огурцы, помидоры, грибы и сухарики","Помидоры черри, лук, огурцы, фета и зелёный перец","Куриная грудка гриль, сердцевины романо и сухарики","Микс салатов, ветчина, индейка, американский сыр и чеддер, помидоры, яйцо вкрутую"],
+sides:["Две хрустящие картофельные оладьи","Хрустящий картофель фри","Картофель фри с сыром чеддер","В пряной панировке, с соусом маринара"],
+juice:["Свежие апельсины, без консервантов","Сельдерей, кейл, шпинат, огурец, немного лайма и зелёное яблоко","Яблоко, лимон, свёкла, имбирь и морковь","Апельсин, яблоко, сельдерей и морковь","Огурец, шпинат и морковь","Сельдерей и морковь","Сельдерей, свёкла и морковь","Шпинат, морковь и ананас"]}
+};
+
+const FAV=[["Egg & Cheese","4.99"],["Bacon, Egg & Cheese","7.49"],["Cream Cheese & Bacon","7.99"],["Chop Cheese","9.99"],["Pastrami, Egg & Cheese","9.99"],["Philly Cheese Steak","9.99"],["Hash Browns","5.49"],["Mozzarella Sticks","8.99"],["Fresh-Squeezed OJ",""],["Green Juice",""]];
+const HOURS=[[6,0],[6,0],[6,0],[6,0],[6,30],[6,30],[7,0]]; // Mon..Sun, all close at midnight
+
+let lang="en",goal=10,customReward=null;
+const t=k=>(T[lang]&&T[lang][k]!=null)?T[lang][k]:T.en[k];
+const loc=()=>LANGS.find(l=>l[0]===lang)[2];
+const pr=v=>v?"$"+v:"";
+
+/* ---------- maps: same pin for Google + Apple ---------- */
+const ADDR="80-65 Lefferts Blvd, Kew Gardens, NY 11415";
+const PLACE_ID="ChIJxRs2t7xgwokRzlL5csg5QCY";
+const enc=encodeURIComponent;
+const gUrl=`https://www.google.com/maps/dir/?api=1&destination=${enc("Fiesta Food Market, "+ADDR)}&destination_place_id=${PLACE_ID}`;
+const aUrl=`https://maps.apple.com/?daddr=${enc(ADDR)}&q=${enc("Fiesta Food Market")}&dirflg=d`;
+document.querySelectorAll("[data-map=g]").forEach(a=>a.href=gUrl);
+document.querySelectorAll("[data-map=a]").forEach(a=>a.href=aUrl);
+// iPhone/iPad/Mac users see Apple Maps first
+if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)){document.querySelectorAll(".mapbtns").forEach(b=>b.prepend(b.querySelector("[data-map=a]")))}
+
+function renderMenu(){
+  const d=D[lang]||D.en;
+  $("fav").innerHTML=FAV.map(([n,p])=>`<li>${esc(n)}<b>${esc(pr(p))}</b></li>`).join("");
+  $("cats").innerHTML=M.map(([id])=>`<a href="#${id}">${esc((T[lang].cats||T.en.cats)[id][0])}</a>`).join("");
+  $("mgrid").innerHTML=M.map(([id,items])=>{const [title,sub]=(T[lang].cats||T.en.cats)[id];
+    return `<div class="cat" id="${id}"><h3>${esc(title)}${sub?` <small>${esc(sub)}</small>`:""}</h3>${items.map(([n,p],i)=>`<div class="mi"><div class="r"><b>${esc(n)}</b><i></i><span>${esc(pr(p))}</span></div><p>${esc((d[id]||D.en[id])[i])}</p></div>`).join("")}</div>`}).join("");
+  $("list").innerHTML=(T[lang].aisles||T.en.aisles).map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("");
+}
+function renderHours(){
+  const L=loc(),today=(new Date().getDay()+6)%7;
+  const day=i=>{const d=new Intl.DateTimeFormat(L,{weekday:"long"}).format(new Date(2024,0,1+i));return d.charAt(0).toUpperCase()+d.slice(1)}; // Jan 1 2024 = Monday
+  const full=/^(zh|ru|bn)/.test(L);const tm=(h,m)=>new Intl.DateTimeFormat(L,{hour:"numeric",minute:(m||full)?"2-digit":undefined}).format(new Date(2024,0,1,h,m));
+  $("hrs").innerHTML=HOURS.map(([h,m],i)=>`<tr${i===today?' class="now"':''}><td>${esc(day(i))}${i===today?` (${esc(t("today"))})`:""}</td><td>${esc(tm(h,m))} – ${esc(t("midnight"))}</td></tr>`).join("");
+}
+function renderRewardsText(){
+  const R=customReward||t("reward");
+  $("rwLead").innerHTML=esc(fill(t("rw_lead"),{G:"\u0001",R:"\u0002"})).replace("\u0001",`<b>${goal}</b>`).replace("\u0002",`<b>${esc(R)}</b>`);
+  $("rw3").textContent=fill(t("rw3"),{G:goal});
+  $("rBtn").textContent=mode==="join"?t("btn_join"):t("tab_check");
+}
+function applyLang(l){
+  if(!T[l])l="en";lang=l;
+  document.documentElement.lang=loc();
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t)});
+  document.querySelectorAll("[data-th]").forEach(e=>{e.innerHTML=t(e.dataset.th)}); // trusted strings from T only
+  document.querySelectorAll(".langbar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  const mf=$("mapframe");if(mf&&mf.dataset.base)mf.src=mf.dataset.base+"&hl="+l;
+  renderMenu();renderHours();renderRewardsText();
+  if(lastMsg)showMsg(lastMsg);
+  try{localStorage.setItem("fiesta-lang",l)}catch(e){}
+}
+
+/* language buttons */
+$("langbar").innerHTML=LANGS.map(([c,n,L])=>`<button type="button" data-l="${c}" lang="${L}">${n}</button>`).join("");
+$("langbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b)applyLang(b.dataset.l)});
+
+/* sticky header height for the menu category bar */
+const hdr=document.querySelector(".top");const hro=new ResizeObserver(()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px"));hro.observe(hdr);
+
+/* ---------- rewards ---------- */
+let mode="join",lastMsg=null;
+function showMsg(m){lastMsg=m;const e=$("rMsg");e.textContent=fill(t(m.k),m.v||{});e.className="rmsg"+(m.bad?" err":"")}
+function clearMsg(){lastMsg=null;$("rMsg").textContent=""}
+const leaves=(n,g)=>{const e=$("rLv");e.style.gridTemplateColumns=`repeat(${Math.min(g,10)},minmax(0,1fr))`;e.innerHTML=Array.from({length:g},(_,i)=>`<i class="${i<Math.min(n,g)?"on":""}"></i>`).join("");e.hidden=false};
+const setMode=m=>{mode=m;$("tJoin").setAttribute("aria-selected",m==="join");$("tChk").setAttribute("aria-selected",m==="check");$("nameRow").hidden=m!=="join";renderRewardsText();clearMsg();$("rLv").hidden=true};
+$("tJoin").onclick=()=>setMode("join");$("tChk").onclick=()=>setMode("check");
+$("rform").addEventListener("submit",async e=>{
   e.preventDefault();
-  const phone=document.getElementById("rPhone").value,name=document.getElementById("rName").value;
+  const phone=$("rPhone").value,name=$("rName").value;
   const digits=phone.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
-  if(digits.length!==10){rMsg("Enter a 10-digit phone number.",true);return}
-  if(mode==="join"&&!name.trim()){rMsg("Enter your first name.",true);return}
-  rMsg("One sec…");
+  if(digits.length!==10){showMsg({k:"m_phone",bad:1});return}
+  if(mode==="join"&&!name.trim()){showMsg({k:"m_name",bad:1});return}
+  showMsg({k:"m_wait"});
   let d;
   try{const r=await fetch("/api/rewards",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:mode,phone,name})});d=await r.json()}
-  catch(err){rMsg("Rewards sign-up turns on when the site is live.",true);return}
-  if(d.error){rMsg(d.error,true);return}
-  setGoal(d.goal,d.reward);
-  if(mode==="join"){rMsg(d.already?`You're already a member — ${d.stamps} of ${d.goal} stamps.`:"You're in! Give your number at the counter to get stamps.");leaves(d.stamps,d.goal)}
-  else if(!d.found){rMsg("No account with that number yet — switch to Join.",true)}
-  else{rMsg(d.ready?`You have ${d.stamps} stamps — your reward is ready! Ask at the counter.`:`${d.stamps} of ${d.goal} stamps. ${d.goal-d.stamps} to go!`);leaves(d.stamps,d.goal)}
+  catch(err){showMsg({k:"m_live",bad:1});return}
+  if(d.error){showMsg({k:/name/i.test(d.error)?"m_name":"m_phone",bad:1});return}
+  goal=d.goal||goal;customReward=(d.reward&&d.reward!=="a free sandwich")?d.reward:null;renderRewardsText();
+  const v={S:d.stamps,G:goal,L:goal-d.stamps};
+  if(mode==="join"){showMsg({k:d.already?"m_already":"m_in",v});leaves(d.stamps,goal)}
+  else if(!d.found){showMsg({k:"m_none",bad:1})}
+  else{showMsg({k:d.ready?"m_ready":"m_prog",v});leaves(d.stamps,goal)}
 });
-document.getElementById("yr").textContent=new Date().getFullYear();
+
+$("yr").textContent=new Date().getFullYear();
+
+/* first visit: use saved choice, else the phone's language if we have it */
+let start="en";
+try{start=localStorage.getItem("fiesta-lang")||""}catch(e){}
+if(!start){const nav=(navigator.languages||[navigator.language||"en"]).map(x=>x.slice(0,2).toLowerCase());start=nav.find(x=>T[x])||"en"}
+applyLang(start);
 }
+
 </script>
 </body>
 </html>
